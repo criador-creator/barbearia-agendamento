@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f4d2b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Painel do Kemuel · Agenda</title>
+
+  <!-- Fontes elegantes (Fraunces para títulos serifados e Inter para textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface-muted: #f9f8f5;
+      --border: #e5e2db;
+      --text: #1c1e1b;
+      --text-muted: #676b64;
+      --primary: #1f4d2b;
+      --primary-hover: #173a20;
+      --primary-soft: #e6f0e8;
+      --danger: #9e2a2b;
+      --danger-soft: #f9e6e6;
+      --warning: #7c5221;
+      --warning-soft: #f4ebe1;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Container Mobile-First */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+    }
+
+    /* Logo DK */
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      user-select: none;
+    }
+    .brand-monogram {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: -0.06em;
+      color: var(--primary);
+    }
+    .brand-tagline {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .brand-logo.sm .brand-monogram { font-size: 1.5rem; }
+    .brand-logo.sm .brand-tagline { font-size: 0.52rem; }
+
+    /* Tipografia */
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .italic-green {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 400;
+    }
+
+    /* Cards & Elementos */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card-primary .muted { color: rgba(255, 255, 255, 0.78); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft-green {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+    .btn-soft-red {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .btn-soft-brown {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: transparent;
+    }
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+    .btn-block { width: 100%; }
+
+    /* Formulários */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    /* Tela de Login */
+    #login-screen {
+      min-height: 100vh;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .login-header h1 {
+      font-size: 1.6rem;
+      margin-top: 12px;
+    }
+    .login-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .login-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 12px 0 18px;
+    }
+
+    /* Topo do App */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      position: sticky;
+      top: 0;
+      background: rgba(244, 243, 239, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Conteúdo das abas */
+    .view {
+      display: none;
+      padding: 6px 16px 24px;
+    }
+    .view.active { display: block; }
+
+    .page-title {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .page-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Seletor de Data / Mês */
+    .date-picker-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .date-picker-bar .form-control {
+      text-align: center;
+      padding: 8px 10px;
+      font-weight: 500;
+    }
+    .date-nav-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Grid de Resumo (KPIs) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .kpi-card.highlight {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card.highlight .kpi-label { color: rgba(255, 255, 255, 0.8); }
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    /* Destaque Próximo Atendimento */
+    .next-card {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .next-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .next-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .next-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .next-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .next-price {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    /* Lista de Atendimentos */
+    .section-heading {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 16px 0 10px;
+    }
+    .appt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .appt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .appt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .appt-time {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .appt-date-small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+    .appt-client {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .appt-service {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .appt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-muted);
+    }
+
+    /* Badges de Status */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-confirmado { background: var(--primary-soft); color: var(--primary); }
+    .badge-concluido { background: var(--primary); color: #fff; }
+    .badge-cancelado { background: var(--danger-soft); color: var(--danger); }
+    .badge-nao-veio { background: var(--warning-soft); color: var(--warning); }
+
+    /* Lista Semana / Serviços / Por dia */
+    .row-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .row-title { font-weight: 600; font-size: 0.92rem; }
+    .row-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .simple-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .simple-row:last-child { border-bottom: none; }
+
+    /* Barra de navegação inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 70px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      align-items: center;
+      padding: 0 4px env(safe-area-inset-bottom);
+      z-index: 30;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 500;
+      cursor: pointer;
+      height: 100%;
+    }
+    .nav-item.active { color: var(--primary); font-weight: 600; }
+    .nav-item svg { width: 20px; height: 20px; }
+    .nav-fab-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .nav-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translateY(-10px);
+      box-shadow: 0 4px 12px rgba(31, 77, 43, 0.25);
+    }
+    .nav-fab:active { transform: translateY(-8px) scale(0.96); }
+
+    /* Modais & Menu (...) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 19, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 28px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-header h2 { font-size: 1.35rem; }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-list .btn { justify-content: flex-start; padding: 12px 14px; }
+
+    /* Alertas / Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 100;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    .hidden { display: none !important; }
+    .text-danger { color: var(--danger); }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 8px; }
+    .flex-row { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="toast"></div>
+
+  <!-- TELA DE LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-logo">
+          <span class="brand-monogram">DK</span>
+          <span class="brand-tagline">...FOR MEN</span>
+        </div>
+        <h1>Painel do Kemuel</h1>
+        <p>Entre para ver sua agenda</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-user">Usuário</label>
+          <input id="login-user" class="form-control" type="text" value="Kemuel" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Senha</label>
+          <input id="login-pass" class="form-control" type="password" value="demo123" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar na demonstração</button>
+      </form>
+
+      <p class="login-note">Acesso de teste preenchido. Dados locais.</p>
+      <button type="button" id="btn-back-site" class="btn btn-block">Voltar ao site</button>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand-logo sm">
+        <span class="brand-monogram">DK</span>
+        <span class="brand-tagline">...FOR MEN</span>
+      </div>
+      <button id="btn-menu" class="icon-btn" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="12" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="19" cy="12" r="2"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ABA: HOJE -->
+    <main id="view-hoje" class="view active">
+      <h1 id="today-title" class="page-title">Hoje</h1>
+      <p class="page-subtitle">Expediente: 09:00–12:00 e 14:00–20:00</p>
+
+      <div class="date-picker-bar">
+        <button id="today-prev" class="date-nav-btn" aria-label="Dia anterior">&lt;</button>
+        <input id="today-date-input" type="date" class="form-control" />
+        <button id="today-next" class="date-nav-btn" aria-label="Próximo dia">&gt;</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Atendimentos no dia</div>
+          <div id="kpi-total" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Previsto no dia</div>
+          <div id="kpi-previsto" class="kpi-value">R$ 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Concluídos</div>
+          <div id="kpi-concluidos" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Já recebido</div>
+          <div id="kpi-recebido" class="kpi-value">R$ 0</div>
+        </div>
+      </div>
+
+      <div id="next-appt-container"></div>
+
+      <div class="section-heading">Agenda do dia</div>
+      <div id="today-list" class="appt-list"></div>
+
+      <div class="app-footer">Demonstração local · Painel do Kemuel</div>
+    </main>
+
+    <!-- ABA: SEMANA -->
+    <main id="view-semana" class="view">
+      <h1 class="page-title">Semana</h1>
+      <p class="page-subtitle">Visão geral dos próximos 7 dias</p>
+
+      <div class="date-picker-bar">
+        <button id="week-prev" class="date-nav-btn" aria-label="Semana anterior">&lt;</button>
+        <input id="week-date-input" type="date" class="form-control" />
+        <button id="week-next" class="date-nav-btn" aria-label="Próxima semana">&gt;</button>
+      </div>
+
+      <div id="week-list"></div>
+    </main>
+
+    <!-- ABA: CLIENTES -->
+    <main id="view-clientes" class="view">
+      <h1 class="page-title">Clientes</h1>
+      <p class="page-subtitle">Histórico, faltas e contato rápido</p>
+
+      <div class="form-group">
+        <input id="client-search" class="form-control" type="search" placeholder="Buscar cliente por nome..." />
+      </div>
+
+      <div id="clients-list"></div>
+    </main>
+
+    <!-- ABA: NÚMEROS -->
+    <main id="view-numeros" class="view">
+      <h1 class="page-title">O mês em <span class="italic-green">números</span></h1>
+      <p class="page-subtitle">Acompanhamento de faturamento e presença</p>
+
+      <div class="date-picker-bar">
+        <button id="month-prev" class="date-nav-btn" aria-label="Mês anterior">&lt;</button>
+        <input id="month-input" type="month" class="form-control" />
+        <button id="month-next" class="date-nav-btn" aria-label="Próximo mês">&gt;</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Faturamento do mês</div>
+          <div id="m-kpi-fat" class="kpi-value">R$ 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ticket médio</div>
+          <div id="m-kpi-ticket" class="kpi-value">R$ 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Concluídos</div>
+          <div id="m-kpi-concluidos" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Faltas</div>
+          <div id="m-kpi-faltas" class="kpi-value">0</div>
+        </div>
+      </div>
+
+      <div class="card mb-2">
+        <div class="section-heading" style="margin-top:0;">Serviços realizados</div>
+        <div id="m-services-list"></div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="section-heading" style="margin-top:0;">Por dia</div>
+        <div id="m-days-list"></div>
+      </div>
+    </main>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-tab="hoje">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Hoje</span>
+      </button>
+      <button class="nav-item" data-tab="semana">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Semana</span>
+      </button>
+      <div class="nav-fab-wrap">
+        <button id="btn-new-appt" class="nav-fab" aria-label="Novo agendamento">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <button class="nav-item" data-tab="clientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Clientes</span>
+      </button>
+      <button class="nav-item" data-tab="numeros">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Números</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: NOVO AGENDAMENTO -->
+  <div id="modal-new" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Novo agendamento</h2>
+        <button class="icon-btn" data-close="modal-new">&times;</button>
+      </div>
+      <form id="form-new-appt">
+        <div class="form-group">
+          <label class="form-label" for="new-name">Nome do cliente</label>
+          <input id="new-name" class="form-control" list="clients-datalist" required placeholder="Ex.: Lucas Andrade" />
+          <datalist id="clients-datalist"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-phone">Telefone (WhatsApp)</label>
+          <input id="new-phone" class="form-control" type="tel" required placeholder="Ex.: 65999990000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-service">Serviço</label>
+          <select id="new-service" class="form-control" required></select>
+        </div>
+        <div class="flex-row">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="new-date">Data</label>
+            <input id="new-date" class="form-control" type="date" required />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="new-time">Horário de início</label>
+            <select id="new-time" class="form-control" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-notes">Observações (opcional)</label>
+          <textarea id="new-notes" class="form-control" rows="2" placeholder="Preferência de máquina, degradê, etc."></textarea>
+        </div>
+        <p id="new-conflict-msg" class="text-danger hidden" style="font-size:0.82rem; margin-bottom:10px;"></p>
+        <button type="submit" class="btn btn-primary btn-block">Salvar agendamento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MENU (...) -->
+  <div id="modal-menu" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Opções</h2>
+        <button class="icon-btn" data-close="modal-menu">&times;</button>
+      </div>
+      <div class="menu-list">
+        <button class="btn" id="menu-blocks">Folgas e bloqueios</button>
+        <button class="btn" id="menu-services">Editar serviços e preços</button>
+        <button class="btn" id="menu-site">Ver site</button>
+        <button class="btn" id="menu-install">Como instalar</button>
+        <button class="btn btn-soft-brown" id="menu-reset">Resetar dados de demonstração</button>
+        <button class="btn btn-soft-red" id="menu-logout">Sair da demonstração</button>
+        <button class="btn" data-close="modal-menu">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FOLGAS E BLOQUEIOS -->
+  <div id="modal-blocks" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Folgas e bloqueios</h2>
+        <button class="icon-btn" data-close="modal-blocks">&times;</button>
+      </div>
+      <form id="form-block" class="mb-2">
+        <div class="form-group">
+          <label class="form-label" for="block-date">Data</label>
+          <input id="block-date" class="form-control" type="date" required />
+        </div>
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem;">
+            <input id="block-allday" type="checkbox" /> Bloquear dia inteiro
+          </label>
+        </div>
+        <div id="block-time-range" class="flex-row">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="block-start">De</label>
+            <input id="block-start" class="form-control" type="time" value="14:00" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="block-end">Até</label>
+            <input id="block-end" class="form-control" type="time" value="15:30" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="block-reason">Motivo</label>
+          <input id="block-reason" class="form-control" placeholder="Ex.: Compromisso pessoal" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Adicionar bloqueio</button>
+      </form>
+      <div class="section-heading">Bloqueios cadastrados</div>
+      <div id="blocks-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVIÇOS E PREÇOS -->
+  <div id="modal-services" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Serviços e preços</h2>
+        <button class="icon-btn" data-close="modal-services">&times;</button>
+      </div>
+      <div id="services-editor-list"></div>
+      <button id="btn-save-services" class="btn btn-primary btn-block mt-3">Salvar alterações</button>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHE DO CLIENTE -->
+  <div id="modal-client-detail" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="cd-name">Cliente</h2>
+        <button class="icon-btn" data-close="modal-client-detail">&times;</button>
+      </div>
+      <div id="cd-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMO INSTALAR -->
+  <div id="modal-install" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Como instalar</h2>
+        <button class="icon-btn" data-close="modal-install">&times;</button>
+      </div>
+      <div class="card">
+        <p style="font-size:0.9rem;">
+          Para usar o <strong>Painel do Kemuel</strong> como aplicativo na tela inicial do celular:
+        </p>
+        <ol style="font-size:0.88rem; margin:12px 0 0 18px; color:var(--text-muted); line-height:1.6;">
+          <li>Abra o menu do navegador (três pontinhos no Android ou botão de compartilhar no iPhone).</li>
+          <li>Escolha a opção <strong>"Adicionar à tela inicial"</strong>.</li>
+          <li>Confirme tocando em <strong>Adicionar</strong>.</li>
+        </ol>
+      </div>
+      <button class="btn btn-primary btn-block mt-3" data-close="modal-install">Entendi</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURAÇÃO E ESTADO LOCAL (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
+    const WORK_WINDOWS = [
+      { start: 9 * 60, end: 12 * 60 },
+      { start: 14 * 60, end: 20 * 60 }
+    ];
+    const DEFAULT_SERVICES = [
+      { id: 'corte', name: 'Corte', duration: 40, price: 80 },
+      { id: 'corte-barba', name: 'Corte + Barba', duration: 80, price: 160 },
+      { id: 'corte-pezinho', name: 'Corte + Pezinho na navalha', duration: 50, price: 110 }
+    ];
+
+    let state = {
+      loggedIn: false,
+      selectedDate: getTodayISO(),
+      weekStartDate: getTodayISO(),
+      selectedMonth: getTodayISO().slice(0, 7),
+      services: [],
+      appointments: [],
+      blocks: []
+    };
+
+    /* =====================================================================
+       2. FUNÇÕES UTILITÁRIAS DE DATA, HORA E MOEDA
+       ===================================================================== */
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDays(isoDate, delta) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function addMonths(isoMonth, delta) {
+      const [y, m] = isoMonth.split('-').map(Number);
+      const dt = new Date(y, m - 1 + delta, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(totalMinutes) {
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatCurrency(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function formatShortDate(isoDate) {
+      const [, m, d] = isoDate.split('-');
+      return `${d}/${m}`;
+    }
+
+    function formatLongTitleDate(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayMonth = dt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+      return isoDate === getTodayISO() ? `Hoje, ${dayMonth}` : dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    function formatWeekdayShort(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wd = dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+      return `${wd} · ${formatShortDate(isoDate)}`;
+    }
+
+    function buildWhatsAppUrl(phone, text = '') {
+      const clean = String(phone || '').replace(/\D/g, '');
+      const full = clean.length <= 11 ? `55${clean}` : clean;
+      const msg = text ? `?text=${encodeURIComponent(text)}` : '';
+      return `https://wa.me/${full}${msg}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    /* =====================================================================
+       3. PERSISTÊNCIA E DADOS DE DEMONSTRAÇÃO
+       ===================================================================== */
+    function createSeedData() {
+      const today = getTodayISO();
+      const tomorrow = addDays(today, 1);
+      const yesterday = addDays(today, -1);
+      return {
+        loggedIn: false,
+        services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
+        blocks: [
+          { id: 'b1', date: tomorrow, allDay: false, start: '17:00', end: '18:00', reason: 'Compromisso pessoal' }
+        ],
+        appointments: [
+          { id: 'a1', clientName: 'Lucas Andrade', phone: '65999112233', serviceId: 'corte', serviceName: 'Corte', duration: 40, price: 80, date: today, start: '09:00', end: '09:40', status: 'concluido', notes: '' },
+          { id: 'a2', clientName: 'Thiago Rocha', phone: '65999223344', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: today, start: '10:00', end: '11:20', status: 'nao-veio', notes: 'Não avisou' },
+          { id: 'a3', clientName: 'Diego Prado', phone: '65999334455', serviceId: 'corte-pezinho', serviceName: 'Corte + Pezinho na navalha', duration: 50, price: 110, date: today, start: '14:00', end: '14:50', status: 'confirmado', notes: 'Degradê baixo' },
+          { id: 'a4', clientName: 'Rafael Lima', phone: '65999445566', serviceId: 'corte', serviceName: 'Corte', duration: 40, price: 80, date: today, start: '15:30', end: '16:10', status: 'confirmado', notes: '' },
+          { id: 'a5', clientName: 'Mateus Ferreira', phone: '65999556677', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: today, start: '17:00', end: '18:20', status: 'cancelado', notes: 'Remarcar na sexta' },
+          { id: 'a6', clientName: 'Lucas Andrade', phone: '65999112233', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: yesterday, start: '14:00', end: '15:20', status: 'concluido', notes: '' },
+          { id: 'a7', clientName: 'Rafael Lima', phone: '65999445566', serviceId: 'corte-pezinho', serviceName: 'Corte + Pezinho na navalha', duration: 50, price: 110, date: tomorrow, start: '09:30', end: '10:20', status: 'confirmado', notes: '' }
+        ]
+      };
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          state.loggedIn = !!parsed.loggedIn;
+          state.services = parsed.services?.length ? parsed.services : JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+          state.appointments = Array.isArray(parsed.appointments) ? parsed.appointments : [];
+          state.blocks = Array.isArray(parsed.blocks) ? parsed.blocks : [];
+          return;
+        } catch (e) {}
+      }
+      const seed = createSeedData();
+      state.services = seed.services;
+      state.appointments = seed.appointments;
+      state.blocks = seed.blocks;
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        loggedIn: state.loggedIn,
+        services: state.services,
+        appointments: state.appointments,
+        blocks: state.blocks
+      }));
+    }
+
+    /* =====================================================================
+       4. REGRAS DE NEGÓCIO (DISPONIBILIDADE, STATUS E CÁLCULOS)
+       ===================================================================== */
+    function hasOverlap(startA, endA, startB, endB) {
+      return startA < endB && startB < endA;
+    }
+
+    function isSlotBlocked(date, startMin, endMin) {
+      return state.blocks.some(b => {
+        if (b.date !== date) return false;
+        if (b.allDay) return true;
+        return hasOverlap(startMin, endMin, timeToMinutes(b.start), timeToMinutes(b.end));
+      });
+    }
+
+    function hasAppointmentConflict(date, startMin, endMin, ignoreId = null) {
+      return state.appointments.some(a => {
+        if (a.date !== date || a.id === ignoreId) return false;
+        if (a.status === 'cancelado' || a.status === 'nao-veio') return false;
+        return hasOverlap(startMin, endMin, timeToMinutes(a.start), timeToMinutes(a.end));
+      });
+    }
+
+    function getAvailableStartTimes(date, duration) {
+      const slots = [];
+      WORK_WINDOWS.forEach(win => {
+        for (let t = win.start; t + duration <= win.end; t += 10) {
+          if (!isSlotBlocked(date, t, t + duration) && !hasAppointmentConflict(date, t, t + duration)) {
+            slots.push(minutesToTime(t));
+          }
+        }
+      });
+      return slots;
+    }
+
+    function updateAppointmentStatus(id, newStatus) {
+      const appt = state.appointments.find(a => a.id === id);
+      if (!appt) return;
+      appt.status = newStatus;
+      saveState();
+      renderAll();
+      const labels = { concluido: 'Baixa registrada!', 'nao-veio': 'Marcado como falta.', cancelado: 'Atendimento cancelado.', confirmado: 'Atendimento reativado.' };
+      showToast(labels[newStatus] || 'Atualizado.');
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        confirmado: ['badge-confirmado', 'Confirmado'],
+        concluido: ['badge-concluido', 'Concluído'],
+        cancelado: ['badge-cancelado', 'Cancelado'],
+        'nao-veio': ['badge-nao-veio', 'Não veio']
+      };
+      const [cls, label] = map[status] || ['badge-confirmado', status];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    /* =====================================================================
+       5. RENDERIZAÇÃO DAS TELAS
+       ===================================================================== */
+    function renderAll() {
+      renderToday();
+      renderWeek();
+      renderClients();
+      renderNumbers();
+    }
+
+    function renderToday() {
+      const date = state.selectedDate;
+      document.getElementById('today-title').textContent = formatLongTitleDate(date);
+      document.getElementById('today-date-input').value = date;
+
+      const list = state.appointments
+        .filter(a => a.date === date)
+        .sort((a, b) => a.start.localeCompare(b.start));
+
+      const totalCount = list.length;
+      const previstos = list.filter(a => a.status !== 'cancelado' && a.status !== 'nao-veio');
+      const previstoSum = previstos.reduce((s, a) => s + Number(a.price), 0);
+      const concluidos = list.filter(a => a.status === 'concluido');
+      const recebidoSum = concluidos.reduce((s, a) => s + Number(a.price), 0);
+
+      document.getElementById('kpi-total').textContent = totalCount;
+      document.getElementById('kpi-previsto').textContent = formatCurrency(previstoSum);
+      document.getElementById('kpi-concluidos').textContent = concluidos.length;
+      document.getElementById('kpi-recebido').textContent = formatCurrency(recebidoSum);
+
+      // Próximo atendimento
+      const next = list.find(a => a.status === 'confirmado');
+      const nextBox = document.getElementById('next-appt-container');
+      if (next) {
+        const waUrl = buildWhatsAppUrl(next.phone, `Olá, ${next.clientName}! Confirmando seu horário às ${next.start} para ${next.serviceName}.`);
+        nextBox.innerHTML = `
+          <div class="next-card">
+            <div class="next-eyebrow">Próximo atendimento</div>
+            <div class="next-row">
+              <div>
+                <div class="next-name">${next.clientName}</div>
+                <div class="next-meta">${next.start} às ${next.end} · ${next.serviceName}</div>
+              </div>
+              <div class="next-price">${formatCurrency(next.price)}</div>
+            </div>
+            <div class="mt-3">
+              <a class="btn btn-soft-green btn-sm" href="${waUrl}" target="_blank" rel="noopener">Ver WhatsApp</a>
+            </div>
+          </div>`;
+      } else {
+        nextBox.innerHTML = '';
+      }
+
+      // Lista do dia
+      const listEl = document.getElementById('today-list');
+      if (!list.length) {
+        listEl.innerHTML = `<div class="empty-state">Nenhum atendimento para esta data.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list.map(a => {
+        const waUrl = buildWhatsAppUrl(a.phone, `Olá, ${a.clientName}! Sobre seu horário de ${a.serviceName} às ${a.start}.`);
+        let actions = '';
+        if (a.status === 'confirmado') {
+          actions = `
+            <button class="btn btn-primary btn-sm" onclick="updateAppointmentStatus('${a.id}', 'concluido')">Dar baixa</button>
+            <button class="btn btn-soft-brown btn-sm" onclick="updateAppointmentStatus('${a.id}', 'nao-veio')">Não veio</button>
+            <button class="btn btn-soft-red btn-sm" onclick="updateAppointmentStatus('${a.id}', 'cancelado')">Cancelar</button>
+            <a class="btn btn-sm" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>`;
+        } else if (a.status === 'cancelado' || a.status === 'nao-veio') {
+          actions = `
+            <button class="btn btn-soft-green btn-sm" onclick="updateAppointmentStatus('${a.id}', 'confirmado')">Reativar</button>
+            <a class="btn btn-sm" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>`;
+        } else {
+          actions = `<a class="btn btn-sm" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>`;
+        }
+
+        return `
+          <article class="appt-card">
+            <div class="appt-top">
+              <div>
+                <div class="appt-time">${a.start} até ${a.end} <span class="appt-date-small">· ${formatShortDate(a.date)}</span></div>
+                <div class="appt-client">${a.clientName}</div>
+                <div class="appt-service">${a.serviceName} · ${a.duration} min · ${formatCurrency(a.price)}</div>
+              </div>
+              ${getStatusBadge(a.status)}
+            </div>
+            <div class="appt-actions">${actions}</div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderWeek() {
+      const start = state.weekStartDate;
+      document.getElementById('week-date-input').value = start;
+      const container = document.getElementById('week-list');
+      let html = '';
+
+      for (let i = 0; i < 7; i++) {
+        const d = addDays(start, i);
+        const dayAppts = state.appointments.filter(a => a.date === d && a.status !== 'cancelado' && a.status !== 'nao-veio');
+        const revenue = dayAppts.reduce((s, a) => s + Number(a.price), 0);
+        html += `
+          <div class="row-card">
+            <div>
+              <div class="row-title" style="text-transform:capitalize;">${formatWeekdayShort(d)}</div>
+              <div class="row-sub">${dayAppts.length} atendimento(s) · ${formatCurrency(revenue)}</div>
+            </div>
+            <button class="btn btn-soft-green btn-sm" onclick="openDayFromWeek('${d}')">Abrir</button>
+          </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function openDayFromWeek(isoDate) {
+      state.selectedDate = isoDate;
+      switchTab('hoje');
+      renderToday();
+    }
+
+    function getClientsSummary() {
+      const map = new Map();
+      state.appointments.forEach(a => {
+        const key = a.clientName.trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { name: a.clientName, phone: a.phone, history: [], totalSpent: 0, noShows: 0 });
+        }
+        const c = map.get(key);
+        if (a.phone) c.phone = a.phone;
+        c.history.push(a);
+        if (a.status === 'concluido') c.totalSpent += Number(a.price);
+        if (a.status === 'nao-veio') c.noShows += 1;
+      });
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function renderClients() {
+      const term = document.getElementById('client-search').value.trim().toLowerCase();
+      const clients = getClientsSummary().filter(c => c.name.toLowerCase().includes(term));
+      const container = document.getElementById('clients-list');
+
+      // Atualiza datalist do formulário de novo agendamento
+      document.getElementById('clients-datalist').innerHTML = getClientsSummary()
+        .map(c => `<option value="${c.name}"></option>`).join('');
+
+      if (!clients.length) {
+        container.innerHTML = `<div class="empty-state">Nenhum cliente encontrado.</div>`;
+        return;
+      }
+
+      container.innerHTML = clients.map(c => `
+        <div class="row-card" style="cursor:pointer;" onclick="openClientDetail('${c.name.replace(/'/g, "\\'")}')">
+          <div>
+            <div class="row-title">${c.name}</div>
+            <div class="row-sub">${c.history.length} atendimento(s) · ${c.noShows} falta(s)</div>
+          </div>
+          <div style="font-weight:600; color:var(--primary); font-size:0.9rem;">${formatCurrency(c.totalSpent)}</div>
+        </div>`).join('');
+    }
+
+    function openClientDetail(clientName) {
+      const c = getClientsSummary().find(x => x.name === clientName);
+      if (!c) return;
+      document.getElementById('cd-name').textContent = c.name;
+      const waUrl = buildWhatsAppUrl(c.phone, `Olá, ${c.name}!`);
+      const hist = c.history.sort((a, b) => `${b.date}${b.start}`.localeCompare(`${a.date}${a.start}`));
+
+      document.getElementById('cd-body').innerHTML = `
+        <div class="card mb-2">
+          <div class="row-sub">Telefone: <strong>${c.phone || 'Não informado'}</strong></div>
+          <div class="row-sub mt-2">Total gasto: <strong>${formatCurrency(c.totalSpent)}</strong> · Faltas: <strong>${c.noShows}</strong></div>
+          <a class="btn btn-primary btn-sm mt-3" href="${waUrl}" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        </div>
+        <div class="section-heading">Histórico</div>
+        ${hist.map(h => `
+          <div class="simple-row">
+            <div>
+              <div style="font-weight:500;">${formatShortDate(h.date)} · ${h.start}</div>
+              <div class="row-sub">${h.serviceName} (${formatCurrency(h.price)})</div>
+            </div>
+            ${getStatusBadge(h.status)}
+          </div>`).join('')}
+      `;
+      openModal('modal-client-detail');
+    }
+
+    function renderNumbers() {
+      const ym = state.selectedMonth;
+      document.getElementById('month-input').value = ym;
+
+      const monthAppts = state.appointments.filter(a => a.date.startsWith(ym));
+      const concluidos = monthAppts.filter(a => a.status === 'concluido');
+      const faltas = monthAppts.filter(a => a.status === 'nao-veio').length;
+      const faturamento = concluidos.reduce((s, a) => s + Number(a.price), 0);
+      const ticket = concluidos.length ? faturamento / concluidos.length : 0;
+
+      document.getElementById('m-kpi-fat').textContent = formatCurrency(faturamento);
+      document.getElementById('m-kpi-ticket').textContent = formatCurrency(ticket);
+      document.getElementById('m-kpi-concluidos').textContent = concluidos.length;
+      document.getElementById('m-kpi-faltas').textContent = faltas;
+
+      // Serviços realizados
+      const byService = {};
+      concluidos.forEach(a => { byService[a.serviceName] = (byService[a.serviceName] || 0) + 1; });
+      const sEntries = Object.entries(byService).sort((a, b) => b[1] - a[1]);
+      document.getElementById('m-services-list').innerHTML = sEntries.length
+        ? sEntries.map(([name, qty]) => `<div class="simple-row"><span>${name}</span><strong>${qty}</strong></div>`).join('')
+        : '<div class="row-sub">Nenhum serviço concluído neste mês.</div>';
+
+      // Por dia
+      const byDay = {};
+      concluidos.forEach(a => { byDay[a.date] = (byDay[a.date] || 0) + Number(a.price); });
+      const dEntries = Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0]));
+      document.getElementById('m-days-list').innerHTML = dEntries.length
+        ? dEntries.map(([d, val]) => `<div class="simple-row"><span>${formatShortDate(d)}</span><strong>${formatCurrency(val)}</strong></div>`).join('')
+        : '<div class="row-sub">Sem faturamento registrado neste mês.</div>';
+    }
+
+    /* =====================================================================
+       6. MODAIS: NOVO AGENDAMENTO, BLOQUEIOS E SERVIÇOS
+       ===================================================================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function populateServiceSelect() {
+      document.getElementById('new-service').innerHTML = state.services
+        .map(s => `<option value="${s.id}">${s.name} · ${s.duration} min · ${formatCurrency(s.price)}</option>`).join('');
+    }
+
+    function populateAvailableTimes() {
+      const date = document.getElementById('new-date').value;
+      const service = state.services.find(s => s.id === document.getElementById('new-service').value) || state.services[0];
+      const select = document.getElementById('new-time');
+      const warn = document.getElementById('new-conflict-msg');
+
+      const times = getAvailableStartTimes(date, service.duration);
+      if (!times.length) {
+        select.innerHTML = '<option value="">Sem horários livres</option>';
+        warn.textContent = 'Não há horários disponíveis para este serviço nesta data.';
+        warn.classList.remove('hidden');
+      } else {
+        select.innerHTML = times.map(t => `<option value="${t}">${t}</option>`).join('');
+        warn.classList.add('hidden');
+      }
+    }
+
+    function renderBlocksList() {
+      const el = document.getElementById('blocks-list');
+      if (!state.blocks.length) {
+        el.innerHTML = '<div class="row-sub">Nenhum bloqueio ativo.</div>';
+        return;
+      }
+      el.innerHTML = state.blocks.map(b => `
+        <div class="row-card">
+          <div>
+            <div class="row-title">${formatShortDate(b.date)} · ${b.allDay ? 'Dia inteiro' : `${b.start} às ${b.end}`}</div>
+            <div class="row-sub">${b.reason || 'Bloqueio'}</div>
+          </div>
+          <button class="btn btn-soft-red btn-sm" onclick="removeBlock('${b.id}')">Remover</button>
+        </div>`).join('');
+    }
+
+    function removeBlock(id) {
+      state.blocks = state.blocks.filter(b => b.id !== id);
+      saveState();
+      renderBlocksList();
+      showToast('Bloqueio removido.');
+    }
+
+    function renderServicesEditor() {
+      document.getElementById('services-editor-list').innerHTML = state.services.map((s, idx) => `
+        <div class="card mb-2">
+          <div class="form-group">
+            <label class="form-label">Nome do serviço</label>
+            <input class="form-control" data-s-idx="${idx}" data-s-field="name" value="${s.name}" />
+          </div>
+          <div class="flex-row">
+            <div class="form-group" style="flex:1; margin-bottom:0;">
+              <label class="form-label">Duração (min)</label>
+              <input class="form-control" type="number" data-s-idx="${idx}" data-s-field="duration" value="${s.duration}" />
+            </div>
+            <div class="form-group" style="flex:1; margin-bottom:0;">
+              <label class="form-label">Preço (R$)</label>
+              <input class="form-control" type="number" data-s-idx="${idx}" data-s-field="price" value="${s.price}" />
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    /* =====================================================================
+       7. NAVEGAÇÃO E EVENTOS
+       ===================================================================== */
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+
+    function syncAuthScreen() {
+      document.getElementById('login-screen').classList.toggle('hidden', state.loggedIn);
+      document.getElementById('app-shell').classList.toggle('hidden', !state.loggedIn);
+    }
+
+    function bindEvents() {
+      // Login
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value.trim();
+        if (!u || !p) { showToast('Preencha usuário e senha.'); return; }
+        state.loggedIn = true;
+        saveState();
+        syncAuthScreen();
+        renderAll();
+      });
+      document.getElementById('btn-back-site').addEventListener('click', () => showToast('Link do site público não configurado na demo.'));
+
+      // Abas inferiores
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Datas e meses
+      document.getElementById('today-prev').onclick = () => { state.selectedDate = addDays(state.selectedDate, -1); renderToday(); };
+      document.getElementById('today-next').onclick = () => { state.selectedDate = addDays(state.selectedDate, 1); renderToday(); };
+      document.getElementById('today-date-input').onchange = e => { if (e.target.value) { state.selectedDate = e.target.value; renderToday(); } };
+
+      document.getElementById('week-prev').onclick = () => { state.weekStartDate = addDays(state.weekStartDate, -7); renderWeek(); };
+      document.getElementById('week-next').onclick = () => { state.weekStartDate = addDays(state.weekStartDate, 7); renderWeek(); };
+      document.getElementById('week-date-input').onchange = e => { if (e.target.value) { state.weekStartDate = e.target.value; renderWeek(); } };
+
+      document.getElementById('month-prev').onclick = () => { state.selectedMonth = addMonths(state.selectedMonth, -1); renderNumbers(); };
+      document.getElementById('month-next').onclick = () => { state.selectedMonth = addMonths(state.selectedMonth, 1); renderNumbers(); };
+      document.getElementById('month-input').onchange = e => { if (e.target.value) { state.selectedMonth = e.target.value; renderNumbers(); } };
+
+      document.getElementById('client-search').addEventListener('input', renderClients);
+
+      // Fechar modais
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+      });
+
+      // Novo agendamento
+      document.getElementById('btn-new-appt').addEventListener('click', () => {
+        populateServiceSelect();
+        document.getElementById('new-date').value = state.selectedDate;
+        populateAvailableTimes();
+        openModal('modal-new');
+      });
+      document.getElementById('new-date').addEventListener('change', populateAvailableTimes);
+      document.getElementById('new-service').addEventListener('change', populateAvailableTimes);
+      document.getElementById('new-name').addEventListener('change', e => {
+        const match = getClientsSummary().find(c => c.name.toLowerCase() === e.target.value.trim().toLowerCase());
+        if (match && match.phone) document.getElementById('new-phone').value = match.phone;
+      });
+      document.getElementById('form-new-appt').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-name').value.trim();
+        const phone = document.getElementById('new-phone').value.trim();
+        const service = state.services.find(s => s.id === document.getElementById('new-service').value);
+        const date = document.getElementById('new-date').value;
+        const start = document.getElementById('new-time').value;
+        const notes = document.getElementById('new-notes').value.trim();
+
+        if (!start) { showToast('Escolha um horário disponível.'); return; }
+        const startMin = timeToMinutes(start);
+        const endMin = startMin + service.duration;
+        if (isSlotBlocked(date, startMin, endMin) || hasAppointmentConflict(date, startMin, endMin)) {
+          showToast('Conflito de horário detectado!');
+          populateAvailableTimes();
+          return;
+        }
+
+        state.appointments.push({
+          id: 'a_' + Date.now(),
+          clientName: name,
+          phone,
+          serviceId: service.id,
+          serviceName: service.name,
+          duration: service.duration,
+          price: service.price,
+          date,
+          start,
+          end: minutesToTime(endMin),
+          status: 'confirmado',
+          notes
+        });
+        saveState();
+        state.selectedDate = date;
+        closeModal('modal-new');
+        e.target.reset();
+        switchTab('hoje');
+        renderAll();
+        showToast('Agendamento confirmado!');
+      });
+
+      // Menu (...)
+      document.getElementById('btn-menu').onclick = () => openModal('modal-menu');
+      document.getElementById('menu-blocks').onclick = () => {
+        closeModal('modal-menu');
+        document.getElementById('block-date').value = state.selectedDate;
+        renderBlocksList();
+        openModal('modal-blocks');
+      };
+      document.getElementById('menu-services').onclick = () => {
+        closeModal('modal-menu');
+        renderServicesEditor();
+        openModal('modal-services');
+      };
+      document.getElementById('menu-site').onclick = () => { closeModal('modal-menu'); showToast('Link do site público não configurado na demo.'); };
+      document.getElementById('menu-install').onclick = () => { closeModal('modal-menu'); openModal('modal-install'); };
+      document.getElementById('menu-reset').onclick = () => {
+        const seed = createSeedData();
+        state.services = seed.services;
+        state.appointments = seed.appointments;
+        state.blocks = seed.blocks;
+        saveState();
+        closeModal('modal-menu');
+        renderAll();
+        showToast('Dados de demonstração restaurados.');
+      };
+      document.getElementById('menu-logout').onclick = () => {
+        state.loggedIn = false;
+        saveState();
+        closeModal('modal-menu');
+        syncAuthScreen();
+      };
+
+      // Folgas e bloqueios
+      document.getElementById('block-allday').addEventListener('change', e => {
+        document.getElementById('block-time-range').classList.toggle('hidden', e.target.checked);
+      });
+      document.getElementById('form-block').addEventListener('submit', e => {
+        e.preventDefault();
+        state.blocks.push({
+          id: 'b_' + Date.now(),
+          date: document.getElementById('block-date').value,
+          allDay: document.getElementById('block-allday').checked,
+          start: document.getElementById('block-start').value,
+          end: document.getElementById('block-end').value,
+          reason: document.getElementById('block-reason').value.trim()
+        });
+        saveState();
+        e.target.reset();
+        document.getElementById('block-time-range').classList.remove('hidden');
+        renderBlocksList();
+        showToast('Bloqueio salvo!');
+      });
+
+      // Salvar serviços
+      document.getElementById('btn-save-services').addEventListener('click', () => {
+        document.querySelectorAll('[data-s-idx]').forEach(input => {
+          const idx = Number(input.dataset.sIdx);
+          const field = input.dataset.sField;
+          state.services[idx][field] = field === 'name' ? input.value.trim() : Number(input.value);
+        });
+        saveState();
+        closeModal('modal-services');
+        showToast('Serviços atualizados!');
+      });
+    }
+
+    /* =====================================================================
+       8. PWA INLINE (Manifest via Data URI + Service Worker via Blob)
+       ===================================================================== */
+    function initPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#1f4d2b"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#f4f3ef" font-family="Georgia,serif" font-size="84" font-weight="bold">DK</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+      const manifest = {
+        name: 'Painel do Kemuel',
+        short_name: 'DK Agenda',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#f4f3ef',
+        theme_color: '#1f4d2b',
+        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+      };
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const swCode = `
+          const CACHE = 'dk-agenda-v1';
+          self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
+          self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+      }
+    }
+
+    // Inicialização
+    loadState();
+    syncAuthScreen();
+    bindEvents();
+    if (state.loggedIn) renderAll();
+    initPWA();
+  </script>
+</body>
+</html>
