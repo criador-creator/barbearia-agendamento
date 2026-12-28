@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f4d2b" />
+  <title>Agendar · DK For Men (Kemuel)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface-muted: #f9f8f5;
+      --border: #e5e2db;
+      --text: #1c1e1b;
+      --text-muted: #676b64;
+      --primary: #1f4d2b;
+      --primary-hover: #173a20;
+      --primary-soft: #e6f0e8;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      position: relative;
+    }
+
+    /* Topo */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(244, 243, 239, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      border-bottom: 1px solid rgba(229, 226, 219, 0.6);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand-monogram {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .brand-tagline {
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .quick-social {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    /* Views */
+    .view { display: none; padding: 14px 16px 24px; }
+    .view.active { display: block; }
+
+    h1, h2, .serif { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.02em; }
+    .page-title { font-size: 1.65rem; margin-bottom: 4px; }
+    .page-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* Cards de Serviços */
+    .services-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .service-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .service-info { flex: 1; }
+    .service-name { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; color: var(--primary); }
+    .service-meta { font-size: 0.82rem; font-weight: 600; margin-top: 3px; color: var(--text); }
+    .service-meta span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+    .service-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-card.selected .radio-circle::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Botões & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    /* Barra flutuante de continuar */
+    .sticky-cta {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 10px 16px;
+      background: rgba(244, 243, 239, 0.95);
+      border-top: 1px solid var(--border);
+      display: none;
+      z-index: 25;
+    }
+    .sticky-cta.show { display: block; }
+
+    /* Grade de horários */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot-btn {
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .slot-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Barra Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 68px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-item.active { color: var(--primary); font-weight: 600; }
+    .nav-item svg { width: 20px; height: 20px; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 100;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Topo -->
+    <header class="topbar">
+      <div class="brand-row">
+        <img src="./logodostudio.png.png" alt="Logo DK" class="brand-logo-img" />
+        <div>
+          <div class="brand-monogram">DK</div>
+          <div class="brand-tagline">...FOR MEN</div>
+        </div>
+      </div>
+      <div class="quick-social">
+        <a class="icon-link" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a class="icon-link" href="https://wa.me/5565999928008" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ABA 1: SERVIÇOS -->
+    <main id="view-servicos" class="view active">
+      <h1 class="page-title">Escolha seu serviço</h1>
+      <p class="page-subtitle">Atendimento com Kemuel · 09:00–12:00 e 14:00–20:00</p>
+      <div id="services-list" class="services-list"></div>
+    </main>
+
+    <!-- ABA 2: FINALIZAR AGENDAMENTO -->
+    <main id="view-agendar" class="view">
+      <h1 class="page-title">Agendar horário</h1>
+      <p id="selected-service-summary" class="page-subtitle">Selecione um serviço na aba anterior.</p>
+
+      <form id="booking-form" class="card">
+        <div class="form-group">
+          <label class="form-label" for="client-name">Seu nome</label>
+          <input id="client-name" class="form-control" required placeholder="Ex.: João Silva" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="client-phone">Seu WhatsApp</label>
+          <input id="client-phone" class="form-control" type="tel" required placeholder="Ex.: 65999990000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="booking-date">Data</label>
+          <input id="booking-date" class="form-control" type="date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horário disponível</label>
+          <div id="slots-grid" class="slots-grid"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">Confirmar agendamento</button>
+      </form>
+    </main>
+
+    <!-- ABA 3: LOCALIZAÇÃO -->
+    <main id="view-localizacao" class="view">
+      <h1 class="page-title">Onde estamos</h1>
+      <p class="page-subtitle">Venha conhecer o estúdio DK For Men</p>
+
+      <div class="card">
+        <div style="font-weight:600; color:var(--primary); margin-bottom:6px;">Endereço</div>
+        <p style="font-size:0.94rem; margin-bottom:14px;">
+          Av. Archimedes Pereira Lima, 832<br/>
+          Resnascer, Cuiabá - MT<br/>
+          CEP: 78061-350
+        </p>
+        <a class="btn btn-primary" href="https://maps.app.goo.gl/tZyRXhTDNqrn3wht5?g_st=iw" target="_blank" rel="noopener">
+          Abrir no Google Maps
+        </a>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600; color:var(--primary); margin-bottom:6px;">Contato e Redes</div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+          Dúvidas ou encaixes? Fale direto pelo WhatsApp ou acompanhe nosso trabalho no Instagram.
+        </p>
+        <a class="btn btn-soft" style="margin-bottom:8px;" href="https://wa.me/5565999928008" target="_blank" rel="noopener">
+          Chamar no WhatsApp (65) 99992-8008
+        </a>
+        <a class="btn" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">
+          Seguir @kemuelfelipe.dk
+        </a>
+      </div>
+    </main>
+
+    <!-- Botão flutuante ao selecionar serviço -->
+    <div id="sticky-cta" class="sticky-cta">
+      <button id="btn-go-schedule" class="btn btn-primary">Continuar para horário</button>
+    </div>
+
+    <!-- Navegação Inferior -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="servicos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Serviços</span>
+      </button>
+      <button class="nav-item" data-tab="localizacao">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Local</span>
+      </button>
+      <a class="nav-item" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="nav-item" href="https://wa.me/5565999928008" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const SERVICES = [
+      { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, desc: 'Corte masculino completo com acabamento.' },
+      { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, desc: 'Barboterapia e relaxamento para a barba.' },
+      { id: 'pezinho', name: 'Pezinho', duration: 10, durationLabel: '10min', price: 30, desc: 'Acabamento na navalha.' },
+      { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, durationLabel: '10min', price: 40, desc: 'Design de sobrancelha masculino.' },
+      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, durationLabel: '40min', price: 70, desc: 'Reposição de água e nutrientes para os fios.' },
+      { id: 'desondulacao', name: 'Desondulação', duration: 60, durationLabel: '1h', price: 180, desc: 'Redução de volume e alinhamento dos fios.' },
+      { id: 'selagem', name: 'Selagem', duration: 60, durationLabel: '1h', price: 200, desc: 'Tratamento que sela as cutículas do cabelo.' },
+      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, durationLabel: '15min', price: 40, desc: 'Remoção dos pelos nasais.' },
+      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, durationLabel: '15min', price: 40, desc: 'Remoção dos pelos da orelha.' },
+      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, durationLabel: '30min', price: 80, desc: 'Cobertura de falhas na barba.' },
+      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, durationLabel: '30min', price: 80, desc: 'Realce e preenchimento no cabelo masculino.' },
+      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, desc: 'Cuidado facial e renovação.' }
+    ];
+
+    const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
+    const WORK_WINDOWS = [{ start: 9 * 60, end: 12 * 60 }, { start: 14 * 60, end: 20 * 60 }];
+
+    let selectedService = null;
+    let selectedTime = '';
+
+    function formatBRL(v) {
+      return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function minutesToTime(m) {
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function renderServices() {
+      document.getElementById('services-list').innerHTML = SERVICES.map(s => `
+        <div class="service-card ${selectedService?.id === s.id ? 'selected' : ''}" onclick="selectService('${s.id}')">
+          <div class="service-info">
+            <div class="service-name">${s.name}</div>
+            <div class="service-meta">${formatBRL(s.price)} <span>· ${s.durationLabel}</span></div>
+            <div class="service-desc">${s.desc}</div>
+          </div>
+          <div class="radio-circle"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectService(id) {
+      selectedService = SERVICES.find(s => s.id === id);
+      renderServices();
+      document.getElementById('sticky-cta').classList.add('show');
+    }
+
+    function renderSlots() {
+      const grid = document.getElementById('slots-grid');
+      const slots = [];
+      const dur = selectedService ? selectedService.duration : 30;
+      WORK_WINDOWS.forEach(w => {
+        for (let t = w.start; t + dur <= w.end; t += 30) slots.push(minutesToTime(t));
+      });
+      grid.innerHTML = slots.map(t => `
+        <button type="button" class="slot-btn ${selectedTime === t ? 'selected' : ''}" onclick="pickTime('${t}')">${t}</button>
+      `).join('');
+    }
+
+    function pickTime(t) {
+      selectedTime = t;
+      renderSlots();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('button.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab !== 'servicos') document.getElementById('sticky-cta').classList.remove('show');
+      else if (selectedService) document.getElementById('sticky-cta').classList.add('show');
+    }
+
+    document.querySelectorAll('button.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-go-schedule').addEventListener('click', () => {
+      if (!selectedService) return;
+      document.getElementById('selected-service-summary').textContent =
+        `${selectedService.name} · ${formatBRL(selectedService.price)} · ${selectedService.durationLabel}`;
+      document.getElementById('booking-date').value = getTodayISO();
+      selectedTime = '';
+      renderSlots();
+      switchTab('agendar');
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!selectedService) { showToast('Escolha um serviço primeiro.'); return; }
+      if (!selectedTime) { showToast('Escolha um horário.'); return; }
+
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const date = document.getElementById('booking-date').value;
+      const [hh, mm] = selectedTime.split(':').map(Number);
+      const endMin = hh * 60 + mm + selectedService.duration;
+
+      const appt = {
+        id: 'a_' + Date.now(),
+        clientName: name,
+        phone,
+        serviceId: selectedService.id,
+        serviceName: selectedService.name,
+        duration: selectedService.duration,
+        price: selectedService.price,
+        date,
+        start: selectedTime,
+        end: minutesToTime(endMin),
+        status: 'confirmado',
+        notes: 'Agendado pelo site'
+      };
+
+      // Salva localmente no mesmo formato do painel (passo temporário antes do banco na nuvem)
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        raw.appointments = Array.isArray(raw.appointments) ? raw.appointments : [];
+        raw.appointments.push(appt);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+      } catch (err) {}
+
+      const msg = `Olá, Kemuel! Acabei de agendar:\n*Serviço:* ${appt.serviceName} (${formatBRL(appt.price)})\n*Data:* ${date.split('-').reverse().join('/')}\n*Horário:* ${selectedTime}\n*Nome:* ${name}`;
+      window.open(`https://wa.me/5565999928008?text=${encodeURIComponent(msg)}`, '_blank');
+      showToast('Agendamento enviado!');
+      e.target.reset();
+      selectedTime = '';
+      renderSlots();
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>
