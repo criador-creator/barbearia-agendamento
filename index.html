@@ -61,7 +61,7 @@
       padding-bottom: 92px;
     }
 
-    /* Logo DK */
+    /* Logo DK e Imagens do Estúdio */
     .brand-logo {
       display: inline-flex;
       flex-direction: column;
@@ -69,10 +69,34 @@
       line-height: 1;
       user-select: none;
     }
+    .brand-logo-img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      background: var(--surface);
+    }
+    .brand-logo.sm {
+      flex-direction: row;
+      gap: 8px;
+    }
+    .brand-logo.sm .brand-logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      margin-bottom: 0;
+    }
+    .brand-logo.sm .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
     .brand-monogram {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 2rem;
+      font-size: 1.7rem;
       letter-spacing: -0.06em;
       color: var(--primary);
     }
@@ -84,8 +108,60 @@
       margin-top: 2px;
       text-transform: uppercase;
     }
-    .brand-logo.sm .brand-monogram { font-size: 1.5rem; }
-    .brand-logo.sm .brand-tagline { font-size: 0.52rem; }
+    .brand-logo.sm .brand-monogram { font-size: 1.35rem; }
+    .brand-logo.sm .brand-tagline { font-size: 0.5rem; }
+
+    .owner-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .owner-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-soft);
+      flex-shrink: 0;
+    }
+    .owner-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .owner-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .studio-photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .studio-photo-card img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+    .studio-photo-caption {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
     /* Tipografia */
     h1, h2, h3, .serif {
@@ -595,6 +671,7 @@
     <div class="login-card">
       <div class="login-header">
         <div class="brand-logo">
+          <img src="./logodostudio.png.png" alt="Logo do studio" class="brand-logo-img" />
           <span class="brand-monogram">DK</span>
           <span class="brand-tagline">...FOR MEN</span>
         </div>
@@ -624,8 +701,11 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand-logo sm">
-        <span class="brand-monogram">DK</span>
-        <span class="brand-tagline">...FOR MEN</span>
+        <img src="./logodostudio.png.png" alt="Logo do studio" class="brand-logo-img" />
+        <div class="brand-text-col">
+          <span class="brand-monogram">DK</span>
+          <span class="brand-tagline">...FOR MEN</span>
+        </div>
       </div>
       <button id="btn-menu" class="icon-btn" aria-label="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -638,6 +718,14 @@
 
     <!-- ABA: HOJE -->
     <main id="view-hoje" class="view active">
+      <div class="owner-banner">
+        <img src="./fotodoproprietario.png.jpg" alt="Foto do proprietário" class="owner-avatar" />
+        <div>
+          <div class="owner-name">Kemuel</div>
+          <div class="owner-sub">Barbeiro responsável · Expediente 09:00–12:00 e 14:00–20:00</div>
+        </div>
+      </div>
+
       <h1 id="today-title" class="page-title">Hoje</h1>
       <p class="page-subtitle">Expediente: 09:00–12:00 e 14:00–20:00</p>
 
@@ -670,6 +758,18 @@
 
       <div class="section-heading">Agenda do dia</div>
       <div id="today-list" class="appt-list"></div>
+
+      <div class="section-heading">O estúdio</div>
+      <div class="studio-grid">
+        <div class="studio-photo-card">
+          <img src="./imagemcadeira.png.jpg" alt="Cadeira do estúdio" />
+          <div class="studio-photo-caption">Cadeira de atendimento</div>
+        </div>
+        <div class="studio-photo-card">
+          <img src="./imagensofa.png.webp" alt="Sofá do estúdio" />
+          <div class="studio-photo-caption">Área de espera</div>
+        </div>
+      </div>
 
       <div class="app-footer">Demonstração local · Painel do Kemuel</div>
     </main>
@@ -1622,3 +1722,4 @@
   </script>
 </body>
 </html>
+\\
