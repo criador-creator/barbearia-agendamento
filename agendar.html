@@ -952,9 +952,7 @@
 
         if (!res.ok) throw new Error('Erro ao salvar no banco de dados');
 
-        const msg = `Olá, Kemuel! Novo agendamento confirmado no site:\n*Serviços:* ${names}\n*Total:* ${formatBRL(totalPrice)} (~${totalDuration}min)\n*Data:* ${date.split('-').reverse().join('/')}\n*Horário:* ${selectedTime} às ${minutesToTime(endMin)}\n*Cliente:* ${name} (${phone})`;
-        window.open(`https://wa.me/5565999928008?text=${encodeURIComponent(msg)}`, '_blank');
-        showToast('Agendamento salvo e horário bloqueado!');
+       showToast('Agendamento confirmado! Te esperamos no estúdio.');
 
         e.target.reset();
         document.getElementById('booking-date').value = date;
