@@ -8,21 +8,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg: #f4f3ef;
       --surface: #ffffff;
-      --surface-muted: #f9f8f5;
-      --border: #e5e2db;
-      --text: #1c1e1b;
-      --text-muted: #676b64;
+      --border: #dfe4df;
+      --text: #16301d;
+      --text-muted: #5a665d;
       --primary: #1f4d2b;
       --primary-hover: #173a20;
       --primary-soft: #e6f0e8;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --shadow-card: 0 10px 26px rgba(31, 77, 43, 0.08);
+      --shadow-card-hover: 0 14px 32px rgba(31, 77, 43, 0.14);
+      --radius: 22px;
+      --radius-sm: 12px;
       --font-serif: 'Fraunces', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
@@ -34,39 +35,38 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 480px;
+      max-width: 1120px;
+      margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 120px;
       position: relative;
     }
 
-    /* Topo Moderno */
+    /* Topo Responsivo */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 16px 20px;
       position: sticky;
       top: 0;
-      background: rgba(244, 243, 239, 0.96);
-      backdrop-filter: blur(12px);
-      z-index: 20;
-      border-bottom: 1px solid rgba(229, 226, 219, 0.7);
+      background: rgba(244, 243, 239, 0.94);
+      backdrop-filter: blur(14px);
+      z-index: 40;
+      border-bottom: 1px solid rgba(31, 77, 43, 0.08);
     }
 
-    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 
     .brand-logo-img {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       object-fit: cover;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -75,7 +75,7 @@
     .brand-monogram {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: var(--primary);
       line-height: 1;
     }
@@ -89,202 +89,325 @@
       margin-top: 3px;
     }
 
-    .quick-social { display: flex; gap: 6px; }
+    /* Menu Desktop */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .desktop-nav-btn:hover { color: var(--primary); background: rgba(31, 77, 43, 0.06); }
+    .desktop-nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .quick-social { display: flex; gap: 8px; }
 
     .icon-pill {
-      height: 34px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--primary);
       background: var(--surface);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       text-decoration: none;
+      transition: all 0.2s;
+    }
+    .icon-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    .view { display: none; padding: 14px 16px 24px; }
+    .view { display: none; padding: 20px 18px 28px; }
     .view.active { display: block; }
 
     h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.02em; }
     .serif-italic { font-style: italic; font-weight: 400; }
     .italic-green { font-style: italic; color: var(--primary); font-weight: 400; }
 
-    /* Hero Atmosférico com Imagem de Fundo */
+    /* Hero Atmosférico */
     .hero-card {
       position: relative;
       background-color: var(--primary);
-      background-image: linear-gradient(to bottom, rgba(31, 77, 43, 0.86), rgba(31, 77, 43, 0.94)), url('./hero-barbearia-bg.webp.jpeg');
+      background-image: linear-gradient(120deg, rgba(23, 58, 32, 0.92), rgba(31, 77, 43, 0.78)), url('./hero-barbearia-bg.webp.jpeg');
       background-size: cover;
       background-position: center;
       color: #ffffff;
-      border-radius: 20px;
-      padding: 24px 20px;
-      margin-bottom: 20px;
+      border-radius: 26px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 16px 36px rgba(31, 77, 43, 0.18);
     }
 
     .hero-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       margin-bottom: 8px;
     }
 
-    .hero-title { font-size: 1.85rem; line-height: 1.2; margin-bottom: 10px; }
-    .hero-copy { font-size: 0.92rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 16px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
+    .hero-title { font-size: 2.1rem; line-height: 1.15; margin-bottom: 10px; }
+    .hero-copy { font-size: 0.98rem; color: rgba(255, 255, 255, 0.92); max-width: 560px; margin-bottom: 18px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
 
     .hero-chip {
       background: rgba(255, 255, 255, 0.18);
-      padding: 6px 12px;
+      backdrop-filter: blur(6px);
+      padding: 7px 14px;
       border-radius: 999px;
       color: #ffffff;
       font-weight: 500;
-      display: inline-flex;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .section-header {
+      display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      margin: 8px 0 16px;
+      padding: 0 4px;
     }
 
     .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      margin: 20px 0 12px;
-      padding-left: 4px;
+      letter-spacing: 0.14em;
+      color: var(--primary);
     }
 
-    /* Cards de Serviços com Imagem */
-    .services-list { display: flex; flex-direction: column; gap: 12px; }
+    /* Grade de Serviços (1 coluna no celular, 2 colunas no computador) */
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
 
+    /* Card Moderno com Foto Grande à Esquerda */
     .service-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid rgba(31, 77, 43, 0.08);
       border-radius: var(--radius);
-      padding: 15px;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: stretch;
+      overflow: hidden;
       cursor: pointer;
-      transition: border-color 0.18s, background 0.18s, transform 0.12s;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(31, 77, 43, 0.28);
     }
     .service-card:active { transform: scale(0.99); }
-    .service-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .service-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 12px 28px rgba(31, 77, 43, 0.16);
+    }
 
     .service-img-wrapper {
-      width: 66px;
-      height: 66px;
-      border-radius: 12px;
+      width: 118px;
+      min-height: 124px;
       flex-shrink: 0;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      background: #e9ece9;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    .service-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    .service-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .service-img-placeholder {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 1.25rem;
+      font-size: 1.4rem;
       color: var(--primary);
-      opacity: 0.6;
+      opacity: 0.55;
     }
 
-    .service-info { flex: 1; }
+    .service-body {
+      flex: 1;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-info { flex: 1; min-width: 0; }
     .service-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .service-name { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; color: var(--primary); }
+    .service-name {
+      font-family: var(--font-sans);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
 
     .tag-popular {
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.66rem;
+      font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
     .service-card.selected .tag-popular { background: var(--primary); color: #ffffff; }
 
-    .service-price-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 0.92rem; font-weight: 600; }
-    .service-duration { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
-    .service-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+    .service-price {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    .service-duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.38;
+    }
 
     .radio-box {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 2px solid var(--primary);
+      border: 2.5px solid var(--primary);
       flex-shrink: 0;
-      margin-top: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: var(--surface);
     }
     .service-card.selected .radio-box::after {
       content: '';
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--primary);
     }
 
-    /* Botões & Cartões */
+    /* Ícones sociais centralizados acima da barra no celular */
+    .mobile-social-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 28px;
+      padding: 8px 0;
+    }
+    .mobile-social-link {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+    .mobile-social-link:hover { transform: scale(1.08); }
+    .mobile-social-link svg { width: 32px; height: 32px; }
+
+    /* Botões & Formulário */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       font-family: var(--font-sans);
-      font-size: 0.94rem;
-      font-weight: 500;
-      padding: 13px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
       text-decoration: none;
       width: 100%;
+      transition: all 0.18s;
     }
-    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(31, 77, 43, 0.2);
+    }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
 
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid rgba(31, 77, 43, 0.08);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
     }
 
     .summary-banner {
       background: var(--primary-soft);
-      border: 1px solid rgba(31, 77, 43, 0.24);
+      border: 1.5px solid rgba(31, 77, 43, 0.22);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 20px;
     }
-    .summary-title { font-family: var(--font-serif); font-size: 1.15rem; color: var(--primary); }
-    .summary-sub { font-size: 0.88rem; color: var(--text); margin-top: 3px; }
+    .summary-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--primary); }
+    .summary-sub { font-size: 0.92rem; color: var(--text); margin-top: 6px; }
 
     .form-group { margin-bottom: 16px; }
-    .form-label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 7px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
     .form-control {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       font-family: var(--font-sans);
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text);
@@ -294,77 +417,120 @@
 
     .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .slot-btn {
-      padding: 11px 5px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
+      padding: 11px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--primary);
       cursor: pointer;
     }
     .slot-btn.selected { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
+    /* CTA Flutuante */
     .sticky-cta {
       position: fixed;
-      bottom: 72px;
+      bottom: 92px;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      padding: 12px 16px;
-      background: rgba(244, 243, 239, 0.97);
-      border-top: 1px solid var(--border);
+      width: calc(100% - 28px);
+      max-width: 460px;
       display: none;
-      z-index: 25;
+      z-index: 35;
     }
     .sticky-cta.show { display: block; }
 
-    .bottom-nav {
+    /* Barra de Navegação Inferior em Pílula Flutuante (Celular) */
+    .bottom-nav-wrap {
       position: fixed;
-      bottom: 0;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: 68px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 30;
+      width: calc(100% - 28px);
+      max-width: 460px;
+      z-index: 40;
     }
+
+    .bottom-nav {
+      height: 66px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--primary);
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(31, 77, 43, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 0 10px;
+    }
+
     .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      width: 50px;
+      height: 50px;
+      margin: 0 auto;
+      border-radius: 50%;
       background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 500;
+      border: 1.5px solid transparent;
+      color: var(--primary);
       cursor: pointer;
       text-decoration: none;
+      transition: all 0.2s;
     }
-    .nav-item.active { color: var(--primary); font-weight: 600; }
-    .nav-item svg { width: 21px; height: 21px; }
+    .nav-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .nav-item svg { width: 24px; height: 24px; }
 
     .toast {
       position: fixed;
-      top: 16px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--text);
       color: #ffffff;
-      padding: 11px 18px;
+      padding: 12px 20px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       z-index: 100;
       display: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
     .toast.show { display: block; }
+
+    /* Breakpoint Desktop (Computador e Tablets largos) */
+    @media (min-width: 820px) {
+      .app-shell { padding-bottom: 56px; }
+      .desktop-nav { display: flex; }
+      .bottom-nav-wrap { display: none; }
+      .mobile-social-strip { display: none; }
+      .hero-card { padding: 48px 44px; }
+      .hero-title { font-size: 2.8rem; }
+      .services-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .service-img-wrapper { width: 138px; min-height: 142px; }
+      .booking-layout {
+        grid-template-columns: 1fr 1.45fr;
+        align-items: start;
+        gap: 24px;
+      }
+      .location-layout {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+      .sticky-cta {
+        bottom: 24px;
+        max-width: 420px;
+      }
+      .slots-grid { grid-template-columns: repeat(5, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -373,16 +539,23 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand-row">
+      <div class="brand-row" onclick="switchTab('servicos')">
         <img src="./logodostudio.png.png" alt="Logo DK" class="brand-logo-img" />
         <div>
           <div class="brand-monogram">DK</div>
           <div class="brand-tagline">...FOR MEN</div>
         </div>
       </div>
+
+      <nav class="desktop-nav">
+        <button class="desktop-nav-btn active" data-tab="servicos">Serviços</button>
+        <button class="desktop-nav-btn" data-tab="agendar">Agendar</button>
+        <button class="desktop-nav-btn" data-tab="localizacao">Localização</button>
+      </nav>
+
       <div class="quick-social">
-        <a class="icon-pill" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">Insta</a>
-        <a class="icon-pill" href="https://wa.me/5565999928008" target="_blank" rel="noopener">Whats</a>
+        <a class="icon-pill" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">Instagram</a>
+        <a class="icon-pill" href="https://wa.me/5565999928008" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </header>
 
@@ -391,117 +564,132 @@
       <section class="hero-card">
         <div class="hero-eyebrow">Estúdio masculino · Cuiabá - MT</div>
         <h1 class="hero-title serif">DK <span class="serif-italic">For Men</span></h1>
-        <p class="hero-copy">Cuidado masculino premium com Kemuel. Escolha seu serviço e garanta seu horário agora.</p>
+        <p class="hero-copy">Atendimento individual com Kemuel Felipe. Escolha seu serviço e reserve seu horário de forma rápida pelo celular ou computador.</p>
         <div class="hero-meta">
-          <span class="hero-chip">09h–12h &amp; 14h–20h</span>
-          <span class="hero-chip">Resnascer</span>
+          <span class="hero-chip">Seg–Sáb · 09:00–12:00 e 14:00–20:00</span>
+          <span class="hero-chip">Resnascer · Cuiabá - MT</span>
         </div>
       </section>
 
-      <div class="section-label">Menu de Serviços</div>
+      <div class="section-header">
+        <div class="section-label">Menu de Serviços</div>
+      </div>
+
       <div id="services-list" class="services-list"></div>
+
+      <div class="mobile-social-strip">
+        <a class="mobile-social-link" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a class="mobile-social-link" href="https://maps.app.goo.gl/tZyRXhTDNqrn3wht5?g_st=iw" target="_blank" rel="noopener" aria-label="Google Maps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </a>
+      </div>
     </main>
 
     <!-- ABA 2: RESERVA -->
     <main id="view-agendar" class="view">
-      <h1 class="serif" style="font-size:1.7rem; margin-bottom:5px;">Finalizar <span class="italic-green">reserva</span></h1>
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">Confirme seus dados e escolha a data e horário.</p>
+      <h1 class="serif" style="font-size:1.9rem; margin-bottom:6px;">Finalizar <span class="italic-green">reserva</span></h1>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Confirme seus dados e escolha a melhor data e horário.</p>
 
-      <div id="summary-box" class="summary-banner">
-        <div id="summary-service" class="summary-title">Nenhum serviço selecionado</div>
-        <div id="summary-details" class="summary-sub">Toque em um serviço na aba anterior para começar.</div>
+      <div class="booking-layout">
+        <div id="summary-box" class="summary-banner">
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--primary); margin-bottom:6px;">Resumo do serviço</div>
+          <div id="summary-service" class="summary-title">Nenhum serviço selecionado</div>
+          <div id="summary-details" class="summary-sub">Toque em um serviço na aba Serviços para começar.</div>
+          <button type="button" class="btn btn-soft" style="margin-top:16px;" onclick="switchTab('servicos')">Trocar serviço</button>
+        </div>
+
+        <form id="booking-form" class="card">
+          <div class="form-group">
+            <label class="form-label" for="client-name">Nome Completo</label>
+            <input id="client-name" class="form-control" required placeholder="Ex.: Roberto Silva" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="client-phone">WhatsApp (com DDD)</label>
+            <input id="client-phone" class="form-control" type="tel" required placeholder="Ex.: 65999998888" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="booking-date">Data</label>
+            <input id="booking-date" class="form-control" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Horário Disponível</label>
+            <div id="slots-grid" class="slots-grid"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Confirmar e enviar no WhatsApp</button>
+        </form>
       </div>
-
-      <form id="booking-form" class="card">
-        <div class="form-group">
-          <label class="form-label" for="client-name">Nome Completo</label>
-          <input id="client-name" class="form-control" required placeholder="Ex.: Roberto Silva" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="client-phone">WhatsApp (com DDD)</label>
-          <input id="client-phone" class="form-control" type="tel" required placeholder="Ex.: 65999998888" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="booking-date">Data</label>
-          <input id="booking-date" class="form-control" type="date" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Horário Disponível</label>
-          <div id="slots-grid" class="slots-grid"></div>
-        </div>
-        <button type="submit" class="btn btn-primary" style="margin-top:8px;">Confirmar e enviar no WhatsApp</button>
-      </form>
     </main>
 
     <!-- ABA 3: LOCALIZAÇÃO -->
     <main id="view-localizacao" class="view">
-      <h1 class="serif" style="font-size:1.7rem; margin-bottom:5px;">Nossa <span class="italic-green">localização</span></h1>
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">Bairro Resnascer, Cuiabá - MT</p>
+      <h1 class="serif" style="font-size:1.9rem; margin-bottom:6px;">Nossa <span class="italic-green">localização</span></h1>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Bairro Resnascer · Cuiabá - MT</p>
 
-      <div class="card">
-        <div style="font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:7px;">Endereço</div>
-        <p style="font-size:0.96rem; font-weight:500; margin-bottom:16px; line-height:1.4;">
-          Av. Archimedes Pereira Lima, 832<br/>
-          Resnascer, Cuiabá - MT<br/>
-          CEP: 78061-350
-        </p>
-        <a class="btn btn-primary" href="https://maps.app.goo.gl/tZyRXhTDNqrn3wht5?g_st=iw" target="_blank" rel="noopener">
-          Abrir no Google Maps
-        </a>
-      </div>
+      <div class="location-layout">
+        <div class="card">
+          <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:8px;">Endereço do estúdio</div>
+          <p style="font-size:1rem; font-weight:600; margin-bottom:18px; line-height:1.5; color:var(--primary);">
+            Av. Archimedes Pereira Lima, 832<br/>
+            Resnascer, Cuiabá - MT<br/>
+            CEP: 78061-350
+          </p>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/tZyRXhTDNqrn3wht5?g_st=iw" target="_blank" rel="noopener">
+            Abrir no Google Maps
+          </a>
+        </div>
 
-      <div class="card">
-        <div style="font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:7px;">Fale Conosco</div>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
-          Dúvidas ou encaixes? Fale direto com Kemuel no WhatsApp.
-        </p>
-        <a class="btn btn-soft" style="margin-bottom:8px;" href="https://wa.me/5565999928008" target="_blank" rel="noopener">
-          WhatsApp · (65) 99992-8008
-        </a>
-        <a class="btn" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">
-          Instagram · @kemuelfelipe.dk
-        </a>
+        <div class="card">
+          <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:8px;">Fale Conosco</div>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+            Dúvidas, encaixes ou acompanhar o trabalho do estúdio? Fale direto com Kemuel.
+          </p>
+          <a class="btn btn-soft" style="margin-bottom:10px;" href="https://wa.me/5565999928008" target="_blank" rel="noopener">
+            WhatsApp · (65) 99992-8008
+          </a>
+          <a class="btn" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">
+            Instagram · @kemuelfelipe.dk
+          </a>
+        </div>
       </div>
     </main>
 
+    <!-- Botão Flutuante de Continuar -->
     <div id="sticky-cta" class="sticky-cta">
       <button id="btn-go-schedule" class="btn btn-primary">Continuar para data e horário</button>
     </div>
 
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="servicos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Serviços</span>
-      </button>
-      <button class="nav-item" data-tab="localizacao">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>Local</span>
-      </button>
-      <a class="nav-item" href="https://www.instagram.com/kemuelfelipe.dk?avpt=MXA3c3A4YnZtOTV4cA==" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-        <span>Instagram</span>
-      </a>
-      <a class="nav-item" href="https://wa.me/5565999928008" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>WhatsApp</span>
-      </a>
-    </nav>
+    <!-- Barra Flutuante Celular -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="servicos" aria-label="Serviços">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+        <button class="nav-item" data-tab="agendar" aria-label="Agendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><polyline points="12 7 12 12 15 14"/></svg>
+        </button>
+        <button class="nav-item" data-tab="localizacao" aria-label="Localização">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </nav>
+    </div>
   </div>
 
   <script>
     const SERVICES = [
-      { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Corte masculino clássico e tesoura.', img: 'corte.webp' },
-      { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Barboterapia com toalha quente.', img: 'barba.webp' },
-      { id: 'pezinho', name: 'Pezinho', duration: 10, durationLabel: '10min', price: 30, popular: false, desc: 'Acabamento navalhado.', img: 'pezinho.webp' },
-      { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, durationLabel: '10min', price: 40, popular: false, desc: 'Limpeza e design masculino.', img: 'sobrancelha.webp' },
-      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, durationLabel: '40min', price: 70, popular: false, desc: 'Tratamento para os fios.', img: 'hidrataçãocapilar.webp' },
-      { id: 'desondulacao', name: 'Desondulação', duration: 60, durationLabel: '1h', price: 180, popular: false, desc: 'Redução de volume capilar.', img: 'desonulacao.webp' },
-      { id: 'selagem', name: 'Selagem', duration: 60, durationLabel: '1h', price: 200, popular: false, desc: 'Alinhamento dos fios com brilho.', img: 'selagem.webp' },
-      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos do nariz.', img: 'epilacaonasal.webp' },
-      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos da orelha.', img: 'epilacaoorelha.webp' },
-      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Cobertura de falhas na barba.', img: 'pigmentacaobarba.webp' },
-      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Preenchimento capilar.', img: 'pigmentoacaocabelo.webp' },
-      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, popular: false, desc: 'Limpeza facial profunda.', img: 'procedlambena.webp' }
+      { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Corte masculino clássico e tesoura com acabamento na navalha.', img: 'corte.webp' },
+      { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Barboterapia completa com toalha quente e alinhamento.', img: 'barba.webp' },
+      { id: 'pezinho', name: 'Pezinho', duration: 10, durationLabel: '10min', price: 30, popular: false, desc: 'Acabamento preciso no contorno e navalhete.', img: 'pezinho.webp' },
+      { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, durationLabel: '10min', price: 40, popular: false, desc: 'Limpeza e design masculino natural.', img: 'sobrancelha.webp' },
+      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, durationLabel: '40min', price: 70, popular: false, desc: 'Reposição de água e nutrientes para fios mais saudáveis.', img: 'hidrataçãocapilar.webp' },
+      { id: 'desondulacao', name: 'Desondulação', duration: 60, durationLabel: '1h', price: 180, popular: false, desc: 'Redução de volume e alinhamento capilar.', img: 'desonulacao.webp' },
+      { id: 'selagem', name: 'Selagem', duration: 60, durationLabel: '1h', price: 200, popular: false, desc: 'Alinhamento dos fios com controle de frizz e brilho.', img: 'selagem.webp' },
+      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção rápida e segura dos pelos do nariz.', img: 'epilacaonasal.webp' },
+      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Limpeza e remoção dos pelos da orelha.', img: 'epilacaoorelha.webp' },
+      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Cobertura de falhas para visual mais cheio na barba.', img: 'pigmentacaobarba.webp' },
+      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'A pigmentação no cabelo masculino é um procedimento estético...', img: 'pigmentoacaocabelo.webp' },
+      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, popular: false, desc: 'O procedimento remove cravos, impurezas e células mortas...', img: 'procedlambena.webp' }
     ];
 
     const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
@@ -531,21 +719,24 @@
       document.getElementById('services-list').innerHTML = SERVICES.map(s => `
         <div class="service-card ${selectedService?.id === s.id ? 'selected' : ''}" onclick="selectService('${s.id}')">
           <div class="service-img-wrapper">
-            <img src="./${s.img}" alt="${s.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./${encodeURI(s.img)}" alt="${s.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="service-img-placeholder" style="display:none;">DK</div>
           </div>
-          <div class="service-info">
-            <div class="service-top">
-              <span class="service-name">${s.name}</span>
-              ${s.popular ? '<span class="tag-popular">Mais pedido</span>' : ''}
+          <div class="service-body">
+            <div class="service-info">
+              <div class="service-top">
+                <span class="service-name">${s.name}</span>
+                ${s.popular ? '<span class="tag-popular">Mais pedido</span>' : ''}
+              </div>
+              <div class="service-price">${formatBRL(s.price)}</div>
+              <div class="service-duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${s.durationLabel}
+              </div>
+              <div class="service-desc">${s.desc}</div>
             </div>
-            <div class="service-price-row">
-              <span>${formatBRL(s.price)}</span>
-              <span class="service-duration">· ${s.durationLabel}</span>
-            </div>
-            <div class="service-desc">${s.desc}</div>
+            <div class="radio-box"></div>
           </div>
-          <div class="radio-box"></div>
         </div>
       `).join('');
     }
@@ -557,6 +748,7 @@
       cta.classList.add('show');
       document.getElementById('btn-go-schedule').textContent =
         `Continuar · ${selectedService.name} (${formatBRL(selectedService.price)})`;
+      updateSummary();
     }
 
     function renderSlots() {
@@ -591,12 +783,20 @@
     function switchTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${tab}`).classList.add('active');
-      document.querySelectorAll('button.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'agendar') {
+        if (!document.getElementById('booking-date').value) {
+          document.getElementById('booking-date').value = getTodayISO();
+        }
+        renderSlots();
+        updateSummary();
+      }
       if (tab !== 'servicos') document.getElementById('sticky-cta').classList.remove('show');
       else if (selectedService) document.getElementById('sticky-cta').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('button.nav-item').forEach(btn => {
+    document.querySelectorAll('button[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
@@ -604,10 +804,7 @@
 
     document.getElementById('btn-go-schedule').addEventListener('click', () => {
       if (!selectedService) return;
-      document.getElementById('booking-date').value = getTodayISO();
       selectedTime = '';
-      renderSlots();
-      updateSummary();
       switchTab('agendar');
     });
 
