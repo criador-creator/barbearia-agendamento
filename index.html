@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Painel do Kemuel · Agenda</title>
 
+  <!-- Fontes elegantes (Fraunces para títulos serifados e Inter para textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -264,15 +265,8 @@
       text-align: center;
       margin-bottom: 24px;
     }
-    .login-header h1 {
-      font-size: 1.6rem;
-      margin-top: 12px;
-    }
-    .login-header p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
+    .login-header h1 { font-size: 1.6rem; margin-top: 12px; }
+    .login-header p { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
     .login-note {
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -293,8 +287,8 @@
     }
     .topbar-actions {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
     .icon-btn {
       width: 38px;
@@ -309,22 +303,11 @@
       cursor: pointer;
     }
 
-    .view {
-      display: none;
-      padding: 6px 16px 24px;
-    }
+    .view { display: none; padding: 6px 16px 24px; }
     .view.active { display: block; }
 
-    .page-title {
-      font-size: 1.75rem;
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-    .page-subtitle {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
+    .page-title { font-size: 1.75rem; line-height: 1.15; margin-bottom: 4px; }
+    .page-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
 
     .date-picker-bar {
       display: flex;
@@ -404,22 +387,9 @@
       align-items: flex-start;
       gap: 10px;
     }
-    .next-name {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-    .next-meta {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .next-price {
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 0.96rem;
-      white-space: nowrap;
-    }
+    .next-name { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; }
+    .next-meta { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
+    .next-price { font-weight: 600; color: var(--primary); font-size: 0.96rem; white-space: nowrap; }
 
     .section-heading {
       font-size: 0.78rem;
@@ -429,11 +399,7 @@
       color: var(--text-muted);
       margin: 16px 0 10px;
     }
-    .appt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .appt-list { display: flex; flex-direction: column; gap: 10px; }
     .appt-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -447,27 +413,10 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .appt-time {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-    }
-    .appt-date-small {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 400;
-      margin-left: 4px;
-    }
-    .appt-client {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-    .appt-service {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .appt-time { font-size: 0.8rem; font-weight: 600; color: var(--primary); }
+    .appt-date-small { font-size: 0.72rem; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+    .appt-client { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; margin-top: 2px; }
+    .appt-service { font-size: 0.82rem; color: var(--text-muted); }
     .appt-actions {
       display: flex;
       flex-wrap: wrap;
@@ -545,11 +494,7 @@
     }
     .nav-item.active { color: var(--primary); font-weight: 600; }
     .nav-item svg { width: 20px; height: 20px; }
-    .nav-fab-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+    .nav-fab-wrap { display: flex; justify-content: center; align-items: center; }
     .nav-fab {
       width: 50px;
       height: 50px;
@@ -593,11 +538,7 @@
     }
     .modal-header h2 { font-size: 1.35rem; }
 
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; }
     .menu-list .btn { justify-content: flex-start; padding: 12px 14px; }
 
     .toast {
@@ -671,8 +612,8 @@
         <button type="submit" class="btn btn-primary btn-block">Entrar no painel</button>
       </form>
 
-      <p class="login-note">Conectado ao Supabase · Agenda em tempo real.</p>
-      <a href="./agendar.html" class="btn btn-block">Ir para o site de agendamento</a>
+      <p class="login-note">Conectado em tempo real ao Supabase.</p>
+      <button type="button" id="btn-back-site" class="btn btn-block">Voltar ao site</button>
     </div>
   </div>
 
@@ -687,10 +628,11 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button id="btn-refresh" class="icon-btn" aria-label="Atualizar agenda" title="Atualizar agenda">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <button id="btn-refresh" class="icon-btn" aria-label="Atualizar agenda" title="Atualizar do Supabase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
           </svg>
         </button>
         <button id="btn-menu" class="icon-btn" aria-label="Menu">
@@ -758,7 +700,7 @@
         </div>
       </div>
 
-      <div class="app-footer">Conectado ao Supabase · Painel do Kemuel</div>
+      <div class="app-footer">Painel do Kemuel · Supabase conectado</div>
     </main>
 
     <!-- ABA: SEMANA -->
@@ -828,7 +770,6 @@
       </div>
     </main>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
     <nav class="bottom-nav" aria-label="Navegação principal">
       <button class="nav-item active" data-tab="hoje">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
@@ -864,7 +805,7 @@
       <form id="form-new-appt">
         <div class="form-group">
           <label class="form-label" for="new-name">Nome do cliente</label>
-          <input id="new-name" class="form-control" list="clients-datalist" required placeholder="Ex.: Lucas Andrade" />
+          <input id="new-name" class="form-control" list="clients-datalist" required placeholder="Ex.: Victor Hugo" />
           <datalist id="clients-datalist"></datalist>
         </div>
         <div class="form-group">
@@ -890,7 +831,7 @@
           <textarea id="new-notes" class="form-control" rows="2" placeholder="Preferência de máquina, degradê, etc."></textarea>
         </div>
         <p id="new-conflict-msg" class="text-danger hidden" style="font-size:0.82rem; margin-bottom:10px;"></p>
-        <button id="btn-save-new" type="submit" class="btn btn-primary btn-block">Salvar agendamento</button>
+        <button type="submit" class="btn btn-primary btn-block">Salvar agendamento</button>
       </form>
     </div>
   </div>
@@ -905,9 +846,8 @@
       <div class="menu-list">
         <button class="btn" id="menu-blocks">Folgas e bloqueios</button>
         <button class="btn" id="menu-services">Editar serviços e preços</button>
-        <a class="btn" href="./agendar.html">Ver site de agendamento</a>
         <button class="btn" id="menu-install">Como instalar</button>
-        <button class="btn btn-soft-red" id="menu-logout">Sair</button>
+        <button class="btn btn-soft-red" id="menu-logout">Sair do painel</button>
         <button class="btn" data-close="modal-menu">Fechar</button>
       </div>
     </div>
@@ -1000,31 +940,17 @@
        1. CONFIGURAÇÃO SUPABASE & ESTADO
        ===================================================================== */
     const SUPABASE_REST = 'https://popitgwjugvrydsztpaw.supabase.co/rest/v1';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvcGl0Z3dqdWd2cnlkc3p0cGF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTcwMzAsImV4cCI6MjExNDEzMzAzMH0.qzsOrQriVfHPrBUc_fJlhxuQJHYdzpzqyIUBQ7S1VW0';
-    const SUPABASE_HEADERS = {
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
-      'Content-Type': 'application/json'
-    };
+    const SUPABASE_KEY = 'COLE_SUA_ANON_KEY_AQUI'; // <-- Cole sua chave pública (anon/publishable) do Supabase
 
-    const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
+    const STORAGE_KEY = 'dk_kemuel_barbearia_v2';
     const WORK_WINDOWS = [
       { start: 9 * 60, end: 12 * 60 },
       { start: 14 * 60, end: 20 * 60 }
     ];
     const DEFAULT_SERVICES = [
       { id: 'corte', name: 'Corte', duration: 40, price: 80 },
-      { id: 'barba', name: 'Barba', duration: 40, price: 80 },
-      { id: 'pezinho', name: 'Pezinho', duration: 10, price: 30 },
-      { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, price: 40 },
-      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, price: 70 },
-      { id: 'desondulacao', name: 'Desondulação', duration: 60, price: 180 },
-      { id: 'selagem', name: 'Selagem', duration: 60, price: 200 },
-      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, price: 40 },
-      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, price: 40 },
-      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, price: 80 },
-      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, price: 80 },
-      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, price: 80 }
+      { id: 'corte-barba', name: 'Corte + Barba', duration: 80, price: 160 },
+      { id: 'corte-pezinho', name: 'Corte + Pezinho na navalha', duration: 50, price: 110 }
     ];
 
     let state = {
@@ -1037,8 +963,102 @@
       blocks: []
     };
 
+    function getSupabaseHeaders(extra = {}) {
+      const headers = {
+        'Content-Type': 'application/json',
+        ...extra
+      };
+      if (SUPABASE_KEY && SUPABASE_KEY !== 'COLE_SUA_ANON_KEY_AQUI') {
+        headers['apikey'] = SUPABASE_KEY;
+        headers['Authorization'] = `Bearer ${SUPABASE_KEY}`;
+      }
+      return headers;
+    }
+
     /* =====================================================================
-       2. UTILITÁRIOS
+       2. INTEGRAÇÃO SUPABASE (REST API)
+       ===================================================================== */
+    function mapRowToAppt(row) {
+      const start = String(row.horario || row.hora || '09:00').slice(0, 5);
+      const duration = Number(row.duracao || 40);
+      const end = row.horario_fim
+        ? String(row.horario_fim).slice(0, 5)
+        : minutesToTime(timeToMinutes(start) + duration);
+
+      return {
+        id: String(row.id),
+        clientName: row.cliente_nome || row.nome || 'Cliente',
+        phone: row.cliente_telefone || row.telefone || '',
+        serviceId: row.servico_id || 'corte',
+        serviceName: row.servico_nome || row.servico || 'Corte',
+        duration,
+        price: Number(row.preco ?? row.valor ?? 0),
+        date: String(row.data || getTodayISO()).slice(0, 10),
+        start,
+        end,
+        status: row.status || 'confirmado',
+        notes: row.observacoes || row.notes || ''
+      };
+    }
+
+    async function fetchAppointmentsFromSupabase(showFeedback = false) {
+      const syncEl = document.getElementById('sync-status');
+      if (syncEl) syncEl.textContent = 'Sincronizando com o Supabase...';
+      try {
+        const res = await fetch(`${SUPABASE_REST}/agendamentos?select=*&order=data.asc,horario.asc`, {
+          method: 'GET',
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        state.appointments = Array.isArray(rows) ? rows.map(mapRowToAppt) : [];
+        if (syncEl) syncEl.textContent = `Supabase sincronizado · ${state.appointments.length} agendamento(s)`;
+        renderAll();
+        if (showFeedback) showToast('Agenda atualizada!');
+      } catch (err) {
+        console.error('Erro ao buscar no Supabase:', err);
+        if (syncEl) syncEl.textContent = 'Erro ao conectar no Supabase. Verifique a chave API.';
+        if (showFeedback) showToast('Erro ao atualizar do Supabase.');
+      }
+    }
+
+    async function createAppointmentInSupabase(payload) {
+      const res = await fetch(`${SUPABASE_REST}/agendamentos`, {
+        method: 'POST',
+        headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return Array.isArray(data) ? data[0] : data;
+    }
+
+    async function updateAppointmentStatus(id, newStatus) {
+      try {
+        const res = await fetch(`${SUPABASE_REST}/agendamentos?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const appt = state.appointments.find(a => String(a.id) === String(id));
+        if (appt) appt.status = newStatus;
+        renderAll();
+        const labels = {
+          concluido: 'Baixa registrada!',
+          'nao-veio': 'Marcado como falta.',
+          cancelado: 'Atendimento cancelado.',
+          confirmado: 'Atendimento reativado.'
+        };
+        showToast(labels[newStatus] || 'Status atualizado!');
+      } catch (err) {
+        console.error('Erro ao atualizar status:', err);
+        showToast('Erro ao atualizar status no Supabase.');
+      }
+    }
+
+    /* =====================================================================
+       3. FUNÇÕES UTILITÁRIAS
        ===================================================================== */
     function getTodayISO() {
       const d = new Date();
@@ -1108,64 +1128,9 @@
     }
 
     /* =====================================================================
-       3. SINCRONIZAÇÃO COM SUPABASE
+       4. PERSISTÊNCIA LOCAL (LOGIN, SERVIÇOS E BLOQUEIOS)
        ===================================================================== */
-    function mapSupabaseRow(row) {
-      return {
-        id: row.id,
-        clientName: row.cliente_nome || 'Cliente',
-        phone: String(row.cliente_telefone || ''),
-        serviceId: row.servico_id || '',
-        serviceName: row.servico_nome || 'Serviço',
-        duration: Number(row.duracao || 30),
-        price: Number(row.preco || 0),
-        date: row.data,
-        start: row.inicio,
-        end: row.fim,
-        status: row.status || 'confirmado',
-        notes: row.notas || ''
-      };
-    }
-
-    async function fetchAppointmentsFromSupabase(showFeedback = false) {
-      const statusEl = document.getElementById('sync-status');
-      if (statusEl) statusEl.textContent = 'Sincronizando com o Supabase...';
-      try {
-        const res = await fetch(`${SUPABASE_REST}/agendamentos?select=*&order=data.asc,inicio.asc`, {
-          headers: SUPABASE_HEADERS
-        });
-        if (!res.ok) throw new Error('Falha ao ler agendamentos');
-        const rows = await res.json();
-        state.appointments = rows.map(mapSupabaseRow);
-        if (statusEl) statusEl.textContent = `Expediente: 09:00–12:00 e 14:00–20:00 · ${state.appointments.length} reserva(s) na nuvem`;
-        if (showFeedback) showToast('Agenda atualizada!');
-      } catch (err) {
-        if (statusEl) statusEl.textContent = 'Não foi possível carregar os agendamentos online.';
-        if (showFeedback) showToast('Erro ao sincronizar com o Supabase.');
-      }
-      renderAll();
-    }
-
-    async function updateAppointmentStatus(id, newStatus) {
-      try {
-        const res = await fetch(`${SUPABASE_REST}/agendamentos?id=eq.${encodeURIComponent(id)}`, {
-          method: 'PATCH',
-          headers: SUPABASE_HEADERS,
-          body: JSON.stringify({ status: newStatus })
-        });
-        if (!res.ok) throw new Error('Erro ao atualizar status');
-
-        const appt = state.appointments.find(a => a.id === id);
-        if (appt) appt.status = newStatus;
-        renderAll();
-        const labels = { concluido: 'Baixa registrada!', 'nao-veio': 'Marcado como falta.', cancelado: 'Atendimento cancelado.', confirmado: 'Atendimento reativado.' };
-        showToast(labels[newStatus] || 'Atualizado.');
-      } catch (err) {
-        showToast('Erro ao atualizar status no Supabase (verifique a policy de UPDATE).');
-      }
-    }
-
-    function loadLocalPrefs() {
+    function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         try {
@@ -1178,9 +1143,10 @@
       }
       state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
       state.blocks = [];
+      saveState();
     }
 
-    function saveLocalPrefs() {
+    function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         loggedIn: state.loggedIn,
         services: state.services,
@@ -1189,7 +1155,7 @@
     }
 
     /* =====================================================================
-       4. REGRAS DE DISPONIBILIDADE
+       5. REGRAS DE NEGÓCIO & RENDERIZAÇÃO
        ===================================================================== */
     function hasOverlap(startA, endA, startB, endB) {
       return startA < endB && startB < endA;
@@ -1234,9 +1200,6 @@
       return `<span class="badge ${cls}">${label}</span>`;
     }
 
-    /* =====================================================================
-       5. RENDERIZAÇÃO DAS TELAS
-       ===================================================================== */
     function renderAll() {
       renderToday();
       renderWeek();
@@ -1448,7 +1411,7 @@
     }
 
     /* =====================================================================
-       6. MODAIS
+       6. MODAIS & EVENTOS
        ===================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1493,7 +1456,7 @@
 
     function removeBlock(id) {
       state.blocks = state.blocks.filter(b => b.id !== id);
-      saveLocalPrefs();
+      saveState();
       renderBlocksList();
       showToast('Bloqueio removido.');
     }
@@ -1518,9 +1481,6 @@
         </div>`).join('');
     }
 
-    /* =====================================================================
-       7. NAVEGAÇÃO E EVENTOS
-       ===================================================================== */
     function switchTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${tab}`).classList.add('active');
@@ -1533,18 +1493,19 @@
     }
 
     function bindEvents() {
-      document.getElementById('login-form').addEventListener('submit', e => {
+      document.getElementById('login-form').addEventListener('submit', async e => {
         e.preventDefault();
         const u = document.getElementById('login-user').value.trim();
         const p = document.getElementById('login-pass').value.trim();
         if (!u || !p) { showToast('Preencha usuário e senha.'); return; }
         state.loggedIn = true;
-        saveLocalPrefs();
+        saveState();
         syncAuthScreen();
-        fetchAppointmentsFromSupabase();
+        await fetchAppointmentsFromSupabase(false);
       });
 
-      document.getElementById('btn-refresh').onclick = () => fetchAppointmentsFromSupabase(true);
+      document.getElementById('btn-refresh').addEventListener('click', () => fetchAppointmentsFromSupabase(true));
+      document.getElementById('btn-back-site').addEventListener('click', () => showToast('Link do site público não configurado.'));
 
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1586,7 +1547,6 @@
 
       document.getElementById('form-new-appt').addEventListener('submit', async e => {
         e.preventDefault();
-        const saveBtn = document.getElementById('btn-save-new');
         const name = document.getElementById('new-name').value.trim();
         const phone = document.getElementById('new-phone').value.trim();
         const service = state.services.find(s => s.id === document.getElementById('new-service').value);
@@ -1603,46 +1563,27 @@
           return;
         }
 
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Salvando...';
-
         try {
-          const payload = {
-            data: date,
-            inicio: start,
-            fim: minutesToTime(endMin),
-            inicio_min: startMin,
-            fim_min: endMin,
-            servico_id: service.id,
-            servicos_ids: [{ id: service.id, name: service.name, price: service.price, duration: service.duration }],
+          await createAppointmentInSupabase({
+            cliente_nome: name,
+            cliente_telefone: phone,
             servico_nome: service.name,
             duracao: service.duration,
             preco: service.price,
-            cliente_nome: name,
-            cliente_telefone: phone,
+            data: date,
+            horario: start,
             status: 'confirmado',
-            notas: notes || 'Agendado pelo painel',
-            lembrete_enviado: false
-          };
-
-          const res = await fetch(`${SUPABASE_REST}/agendamentos`, {
-            method: 'POST',
-            headers: { ...SUPABASE_HEADERS, 'Prefer': 'return=representation' },
-            body: JSON.stringify(payload)
+            observacoes: notes
           });
-          if (!res.ok) throw new Error('Erro ao salvar');
-
           state.selectedDate = date;
           closeModal('modal-new');
           e.target.reset();
           switchTab('hoje');
-          await fetchAppointmentsFromSupabase();
+          await fetchAppointmentsFromSupabase(false);
           showToast('Agendamento salvo no Supabase!');
         } catch (err) {
+          console.error('Erro ao salvar no Supabase:', err);
           showToast('Erro ao salvar agendamento.');
-        } finally {
-          saveBtn.disabled = false;
-          saveBtn.textContent = 'Salvar agendamento';
         }
       });
 
@@ -1661,7 +1602,7 @@
       document.getElementById('menu-install').onclick = () => { closeModal('modal-menu'); openModal('modal-install'); };
       document.getElementById('menu-logout').onclick = () => {
         state.loggedIn = false;
-        saveLocalPrefs();
+        saveState();
         closeModal('modal-menu');
         syncAuthScreen();
       };
@@ -1679,7 +1620,7 @@
           end: document.getElementById('block-end').value,
           reason: document.getElementById('block-reason').value.trim()
         });
-        saveLocalPrefs();
+        saveState();
         e.target.reset();
         document.getElementById('block-time-range').classList.remove('hidden');
         renderBlocksList();
@@ -1692,46 +1633,17 @@
           const field = input.dataset.sField;
           state.services[idx][field] = field === 'name' ? input.value.trim() : Number(input.value);
         });
-        saveLocalPrefs();
+        saveState();
         closeModal('modal-services');
         showToast('Serviços atualizados!');
       });
     }
 
-    function initPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#1f4d2b"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#f4f3ef" font-family="Georgia,serif" font-size="84" font-weight="bold">DK</text></svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-
-      const manifest = {
-        name: 'Painel do Kemuel',
-        short_name: 'DK Agenda',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f4f3ef',
-        theme_color: '#1f4d2b',
-        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
-      };
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-      document.head.appendChild(manifestLink);
-
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        const swCode = `
-          const CACHE = 'dk-agenda-v2';
-          self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
-          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
-        `;
-        const blob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
-      }
-    }
-
-    loadLocalPrefs();
+    // Inicialização
+    loadState();
     syncAuthScreen();
     bindEvents();
-    if (state.loggedIn) fetchAppointmentsFromSupabase();
-    initPWA();
+    if (state.loggedIn) fetchAppointmentsFromSupabase(false);
   </script>
 </body>
 </html>
