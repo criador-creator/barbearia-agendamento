@@ -117,7 +117,7 @@
     .hero-card {
       position: relative;
       background-color: var(--primary);
-      background-image: linear-gradient(to bottom, rgba(31, 77, 43, 0.86), rgba(31, 77, 43, 0.94)), url('./hero-barbearia-bg.webp');
+      background-image: linear-gradient(to bottom, rgba(31, 77, 43, 0.86), rgba(31, 77, 43, 0.94)), url('./hero-barbearia-bg.webp.jpeg');
       background-size: cover;
       background-position: center;
       color: #ffffff;
@@ -490,18 +490,18 @@
 
   <script>
     const SERVICES = [
-      { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Corte masculino clássico e tesoura.', img: 'icon-navalha-premium.webp' },
-      { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Barboterapia com toalha quente.', img: 'icon-navalha-premium.webp' },
+      { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Corte masculino clássico e tesoura.', img: 'corte.webp' },
+      { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Barboterapia com toalha quente.', img: 'barba.webp' },
       { id: 'pezinho', name: 'Pezinho', duration: 10, durationLabel: '10min', price: 30, popular: false, desc: 'Acabamento navalhado.', img: 'pezinho.webp' },
       { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, durationLabel: '10min', price: 40, popular: false, desc: 'Limpeza e design masculino.', img: 'sobrancelha.webp' },
-      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, durationLabel: '40min', price: 70, popular: false, desc: 'Tratamento para os fios.', img: 'hidratacao.webp' },
-      { id: 'desondulacao', name: 'Desondulação', duration: 60, durationLabel: '1h', price: 180, popular: false, desc: 'Redução de volume capilar.', img: 'desondulacao.webp' },
+      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, durationLabel: '40min', price: 70, popular: false, desc: 'Tratamento para os fios.', img: 'hidrataçãocapilar.webp' },
+      { id: 'desondulacao', name: 'Desondulação', duration: 60, durationLabel: '1h', price: 180, popular: false, desc: 'Redução de volume capilar.', img: 'desonulacao.webp' },
       { id: 'selagem', name: 'Selagem', duration: 60, durationLabel: '1h', price: 200, popular: false, desc: 'Alinhamento dos fios com brilho.', img: 'selagem.webp' },
-      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos do nariz.', img: 'epilacao-nasal.webp' },
-      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos da orelha.', img: 'epilacao-orelha.webp' },
-      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Cobertura de falhas na barba.', img: 'pigmentacao-barba.webp' },
-      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Preenchimento capilar.', img: 'pigmentacao-cabelo.webp' },
-      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, popular: false, desc: 'Limpeza facial profunda.', img: 'proced-lambena.webp' }
+      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos do nariz.', img: 'epilacaonasal.webp' },
+      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, durationLabel: '15min', price: 40, popular: false, desc: 'Remoção de pelos da orelha.', img: 'epilacaoorelha.webp' },
+      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Cobertura de falhas na barba.', img: 'pigmentacaobarba.webp' },
+      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, durationLabel: '30min', price: 80, popular: false, desc: 'Preenchimento capilar.', img: 'pigmentoacaocabelo.webp' },
+      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, popular: false, desc: 'Limpeza facial profunda.', img: 'procedlambena.webp' }
     ];
 
     const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
