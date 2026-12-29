@@ -43,11 +43,10 @@
       max-width: 1120px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 120px;
+      padding-bottom: 130px;
       position: relative;
     }
 
-    /* Topo Responsivo */
     .topbar {
       display: flex;
       align-items: center;
@@ -89,7 +88,6 @@
       margin-top: 3px;
     }
 
-    /* Menu Desktop */
     .desktop-nav {
       display: none;
       align-items: center;
@@ -109,10 +107,7 @@
       text-decoration: none;
     }
     .desktop-nav-btn:hover { color: var(--primary); background: rgba(31, 77, 43, 0.06); }
-    .desktop-nav-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .desktop-nav-btn.active { background: var(--primary); color: #ffffff; }
 
     .quick-social { display: flex; gap: 8px; }
 
@@ -131,10 +126,7 @@
       text-decoration: none;
       transition: all 0.2s;
     }
-    .icon-pill:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .icon-pill:hover { background: var(--primary); color: #ffffff; }
 
     .view { display: none; padding: 20px 18px 28px; }
     .view.active { display: block; }
@@ -143,7 +135,6 @@
     .serif-italic { font-style: italic; font-weight: 400; }
     .italic-green { font-style: italic; color: var(--primary); font-weight: 400; }
 
-    /* Hero Atmosférico */
     .hero-card {
       position: relative;
       background-color: var(--primary);
@@ -168,7 +159,7 @@
     }
 
     .hero-title { font-size: 2.1rem; line-height: 1.15; margin-bottom: 10px; }
-    .hero-copy { font-size: 0.98rem; color: rgba(255, 255, 255, 0.92); max-width: 560px; margin-bottom: 18px; }
+    .hero-copy { font-size: 0.98rem; color: rgba(255, 255, 255, 0.92); max-width: 580px; margin-bottom: 18px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
 
     .hero-chip {
@@ -185,6 +176,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin: 8px 0 16px;
       padding: 0 4px;
     }
@@ -197,14 +190,23 @@
       color: var(--primary);
     }
 
-    /* Grade de Serviços (1 coluna no celular, 2 colunas no computador) */
+    .clear-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .clear-link:hover { color: var(--primary); }
+
     .services-list {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
-    /* Card Moderno com Foto Grande à Esquerda */
     .service-card {
       background: var(--surface);
       border: 1.5px solid rgba(31, 77, 43, 0.08);
@@ -238,12 +240,7 @@
       justify-content: center;
       overflow: hidden;
     }
-    .service-img-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .service-img-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .service-img-placeholder {
       font-family: var(--font-serif);
       font-weight: 600;
@@ -263,13 +260,7 @@
 
     .service-info { flex: 1; min-width: 0; }
     .service-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .service-name {
-      font-family: var(--font-sans);
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
+    .service-name { font-family: var(--font-sans); font-size: 1.12rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
 
     .tag-popular {
       font-size: 0.66rem;
@@ -281,13 +272,7 @@
     }
     .service-card.selected .tag-popular { background: var(--primary); color: #ffffff; }
 
-    .service-price {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--primary);
-      margin-top: 6px;
-    }
-
+    .service-price { font-size: 0.96rem; font-weight: 600; color: var(--primary); margin-top: 6px; }
     .service-duration {
       display: inline-flex;
       align-items: center;
@@ -297,34 +282,27 @@
       color: var(--primary);
       margin-top: 2px;
     }
+    .service-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; line-height: 1.38; }
 
-    .service-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.38;
-    }
-
-    .radio-box {
+    /* Caixa de seleção múltipla (checkbox visual) */
+    .check-box {
       width: 24px;
       height: 24px;
-      border-radius: 50%;
+      border-radius: 7px;
       border: 2.5px solid var(--primary);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--surface);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
-    .service-card.selected .radio-box::after {
-      content: '';
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+    .service-card.selected .check-box {
       background: var(--primary);
     }
 
-    /* Ícones sociais centralizados acima da barra no celular */
     .mobile-social-strip {
       display: flex;
       align-items: center;
@@ -343,7 +321,6 @@
     .mobile-social-link:hover { transform: scale(1.08); }
     .mobile-social-link svg { width: 32px; height: 32px; }
 
-    /* Botões & Formulário */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -362,22 +339,17 @@
       width: 100%;
       transition: all 0.18s;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
       box-shadow: 0 8px 20px rgba(31, 77, 43, 0.2);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
 
-    .booking-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .location-layout {
+    .booking-layout, .location-layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
@@ -397,8 +369,23 @@
       border-radius: var(--radius);
       padding: 20px;
     }
-    .summary-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--primary); }
-    .summary-sub { font-size: 0.92rem; color: var(--text); margin-top: 6px; }
+    .summary-title { font-family: var(--font-serif); font-size: 1.25rem; color: var(--primary); }
+    .summary-sub { font-size: 0.9rem; color: var(--text); margin-top: 6px; }
+    .selected-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .selected-pill {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid rgba(31, 77, 43, 0.22);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
 
     .form-group { margin-bottom: 16px; }
     .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
@@ -425,23 +412,46 @@
       font-weight: 600;
       color: var(--primary);
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
     }
     .slot-btn.selected { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .slot-btn.occupied {
+      background: #eceae5;
+      color: #939690;
+      border-color: #dcdad4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .slot-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .slots-status {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
 
-    /* CTA Flutuante */
     .sticky-cta {
       position: fixed;
       bottom: 92px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 460px;
+      max-width: 480px;
       display: none;
       z-index: 35;
     }
     .sticky-cta.show { display: block; }
 
-    /* Barra de Navegação Inferior em Pílula Flutuante (Celular) */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 14px;
@@ -481,10 +491,7 @@
       text-decoration: none;
       transition: all 0.2s;
     }
-    .nav-item.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .nav-item.active { border-color: var(--primary); background: var(--primary-soft); }
     .nav-item svg { width: 24px; height: 24px; }
 
     .toast {
@@ -503,7 +510,6 @@
     }
     .toast.show { display: block; }
 
-    /* Breakpoint Desktop (Computador e Tablets largos) */
     @media (min-width: 820px) {
       .app-shell { padding-bottom: 56px; }
       .desktop-nav { display: flex; }
@@ -511,24 +517,11 @@
       .mobile-social-strip { display: none; }
       .hero-card { padding: 48px 44px; }
       .hero-title { font-size: 2.8rem; }
-      .services-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
+      .services-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
       .service-img-wrapper { width: 138px; min-height: 142px; }
-      .booking-layout {
-        grid-template-columns: 1fr 1.45fr;
-        align-items: start;
-        gap: 24px;
-      }
-      .location-layout {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px;
-      }
-      .sticky-cta {
-        bottom: 24px;
-        max-width: 420px;
-      }
+      .booking-layout { grid-template-columns: 1fr 1.45fr; align-items: start; gap: 24px; }
+      .location-layout { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .sticky-cta { bottom: 24px; max-width: 460px; }
       .slots-grid { grid-template-columns: repeat(5, 1fr); }
     }
   </style>
@@ -564,7 +557,7 @@
       <section class="hero-card">
         <div class="hero-eyebrow">Estúdio masculino · Cuiabá - MT</div>
         <h1 class="hero-title serif">DK <span class="serif-italic">For Men</span></h1>
-        <p class="hero-copy">Atendimento individual com Kemuel Felipe. Escolha seu serviço e reserve seu horário de forma rápida pelo celular ou computador.</p>
+        <p class="hero-copy">Atendimento individual com Kemuel Felipe. Você pode selecionar um ou mais serviços no mesmo horário.</p>
         <div class="hero-meta">
           <span class="hero-chip">Seg–Sáb · 09:00–12:00 e 14:00–20:00</span>
           <span class="hero-chip">Resnascer · Cuiabá - MT</span>
@@ -572,7 +565,8 @@
       </section>
 
       <div class="section-header">
-        <div class="section-label">Menu de Serviços</div>
+        <div class="section-label">Menu de Serviços (selecione 1 ou mais)</div>
+        <button type="button" id="btn-clear-services" class="clear-link" style="display:none;" onclick="clearServices()">Limpar seleção</button>
       </div>
 
       <div id="services-list" class="services-list"></div>
@@ -590,14 +584,15 @@
     <!-- ABA 2: RESERVA -->
     <main id="view-agendar" class="view">
       <h1 class="serif" style="font-size:1.9rem; margin-bottom:6px;">Finalizar <span class="italic-green">reserva</span></h1>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Confirme seus dados e escolha a melhor data e horário.</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">Horários bloqueados automaticamente conforme a duração total dos serviços.</p>
 
       <div class="booking-layout">
         <div id="summary-box" class="summary-banner">
-          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--primary); margin-bottom:6px;">Resumo do serviço</div>
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--primary); margin-bottom:6px;">Resumo do atendimento</div>
           <div id="summary-service" class="summary-title">Nenhum serviço selecionado</div>
-          <div id="summary-details" class="summary-sub">Toque em um serviço na aba Serviços para começar.</div>
-          <button type="button" class="btn btn-soft" style="margin-top:16px;" onclick="switchTab('servicos')">Trocar serviço</button>
+          <div id="summary-details" class="summary-sub">Selecione um ou mais serviços na aba Serviços para começar.</div>
+          <div id="selected-pills" class="selected-pills"></div>
+          <button type="button" class="btn btn-soft" style="margin-top:16px;" onclick="switchTab('servicos')">Adicionar / trocar serviços</button>
         </div>
 
         <form id="booking-form" class="card">
@@ -616,8 +611,9 @@
           <div class="form-group">
             <label class="form-label">Horário Disponível</label>
             <div id="slots-grid" class="slots-grid"></div>
+            <div id="slots-status" class="slots-status"></div>
           </div>
-          <button type="submit" class="btn btn-primary" style="margin-top:8px;">Confirmar e enviar no WhatsApp</button>
+          <button id="btn-submit" type="submit" class="btn btn-primary" style="margin-top:8px;">Confirmar agendamento</button>
         </form>
       </div>
     </main>
@@ -655,12 +651,10 @@
       </div>
     </main>
 
-    <!-- Botão Flutuante de Continuar -->
     <div id="sticky-cta" class="sticky-cta">
       <button id="btn-go-schedule" class="btn btn-primary">Continuar para data e horário</button>
     </div>
 
-    <!-- Barra Flutuante Celular -->
     <div class="bottom-nav-wrap">
       <nav class="bottom-nav">
         <button class="nav-item active" data-tab="servicos" aria-label="Serviços">
@@ -677,7 +671,15 @@
   </div>
 
   <script>
-   const SERVICES = [
+    const SUPABASE_REST = 'https://popitgwjugvrydsztpaw.supabase.co/rest/v1';
+    const SUPABASE_KEY = 'sb_publishable_MnDKJBDIjaJEXWlnCAPyug_NMmknHO9';
+    const SUPABASE_HEADERS = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json'
+    };
+
+    const SERVICES = [
       { id: 'corte', name: 'Corte', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Corte masculino clássico e tesoura com acabamento na navalha.', img: 'corte.webp' },
       { id: 'barba', name: 'Barba', duration: 40, durationLabel: '30min à 40min', price: 80, popular: true, desc: 'Barboterapia completa com toalha quente e alinhamento.', img: 'barba.webp' },
       { id: 'pezinho', name: 'Pezinho', duration: 10, durationLabel: '10min', price: 30, popular: false, desc: 'Acabamento preciso no contorno e navalhete.', img: 'pezinho.webp' },
@@ -692,11 +694,23 @@
       { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, durationLabel: '40min', price: 80, popular: false, desc: 'O procedimento remove cravos, impurezas e células mortas...', img: 'procedlambena.webp' }
     ];
 
-    const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
     const WORK_WINDOWS = [{ start: 9 * 60, end: 12 * 60 }, { start: 14 * 60, end: 20 * 60 }];
 
-    let selectedService = null;
+    let selectedServiceIds = [];
     let selectedTime = '';
+    let bookedAppointments = [];
+
+    function getSelectedServices() {
+      return SERVICES.filter(s => selectedServiceIds.includes(s.id));
+    }
+
+    function getTotals() {
+      const list = getSelectedServices();
+      const totalPrice = list.reduce((acc, s) => acc + Number(s.price), 0);
+      const totalDuration = list.reduce((acc, s) => acc + Number(s.duration), 0);
+      const names = list.map(s => s.name).join(' + ');
+      return { list, totalPrice, totalDuration, names };
+    }
 
     function formatBRL(v) {
       return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -712,55 +726,122 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2800);
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    async function fetchBookedForDate(dateISO) {
+      const statusEl = document.getElementById('slots-status');
+      statusEl.textContent = 'Verificando horários disponíveis...';
+      try {
+        const url = `${SUPABASE_REST}/agendamentos?data=eq.${encodeURIComponent(dateISO)}&status=neq.cancelado&select=inicio_min,fim_min`;
+        const res = await fetch(url, { headers: SUPABASE_HEADERS });
+        if (!res.ok) throw new Error('Falha ao consultar agenda');
+        bookedAppointments = await res.json();
+        statusEl.textContent = bookedAppointments.length
+          ? `${bookedAppointments.length} reserva(s) encontrada(s) nesta data.`
+          : 'Todos os horários desta data estão livres.';
+      } catch (err) {
+        bookedAppointments = [];
+        statusEl.textContent = 'Não foi possível consultar a agenda online agora.';
+      }
+      renderSlots();
+    }
+
+    function isSlotOccupied(startMin, dur) {
+      const endMin = startMin + dur;
+      return bookedAppointments.some(b => startMin < b.fim_min && endMin > b.inicio_min);
     }
 
     function renderServices() {
-      document.getElementById('services-list').innerHTML = SERVICES.map(s => `
-        <div class="service-card ${selectedService?.id === s.id ? 'selected' : ''}" onclick="selectService('${s.id}')">
-          <div class="service-img-wrapper">
-            <img src="./${encodeURI(s.img)}" alt="${s.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="service-img-placeholder" style="display:none;">DK</div>
-          </div>
-          <div class="service-body">
-            <div class="service-info">
-              <div class="service-top">
-                <span class="service-name">${s.name}</span>
-                ${s.popular ? '<span class="tag-popular">Mais pedido</span>' : ''}
-              </div>
-              <div class="service-price">${formatBRL(s.price)}</div>
-              <div class="service-duration">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                ${s.durationLabel}
-              </div>
-              <div class="service-desc">${s.desc}</div>
+      document.getElementById('services-list').innerHTML = SERVICES.map(s => {
+        const isSelected = selectedServiceIds.includes(s.id);
+        return `
+          <div class="service-card ${isSelected ? 'selected' : ''}" onclick="toggleService('${s.id}')">
+            <div class="service-img-wrapper">
+              <img src="./${encodeURI(s.img)}" alt="${s.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="service-img-placeholder" style="display:none;">DK</div>
             </div>
-            <div class="radio-box"></div>
+            <div class="service-body">
+              <div class="service-info">
+                <div class="service-top">
+                  <span class="service-name">${s.name}</span>
+                  ${s.popular ? '<span class="tag-popular">Mais pedido</span>' : ''}
+                </div>
+                <div class="service-price">${formatBRL(s.price)}</div>
+                <div class="service-duration">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ${s.durationLabel}
+                </div>
+                <div class="service-desc">${s.desc}</div>
+              </div>
+              <div class="check-box">${isSelected ? '✓' : ''}</div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      const { list, totalPrice, totalDuration, names } = getTotals();
+      const cta = document.getElementById('sticky-cta');
+      const clearBtn = document.getElementById('btn-clear-services');
+      clearBtn.style.display = list.length ? 'inline-block' : 'none';
+
+      if (list.length > 0) {
+        cta.classList.add('show');
+        const label = list.length === 1
+          ? `Continuar · ${names} (${formatBRL(totalPrice)})`
+          : `Continuar (${list.length} serviços) · ${formatBRL(totalPrice)} · ~${totalDuration}min`;
+        document.getElementById('btn-go-schedule').textContent = label;
+      } else {
+        cta.classList.remove('show');
+      }
+
+      updateSummary();
+      const dateVal = document.getElementById('booking-date').value;
+      if (dateVal && document.getElementById('view-agendar').classList.contains('active')) {
+        renderSlots();
+      }
     }
 
-    function selectService(id) {
-      selectedService = SERVICES.find(s => s.id === id);
+    function toggleService(id) {
+      if (selectedServiceIds.includes(id)) {
+        selectedServiceIds = selectedServiceIds.filter(item => item !== id);
+      } else {
+        selectedServiceIds.push(id);
+      }
       renderServices();
-      const cta = document.getElementById('sticky-cta');
-      cta.classList.add('show');
-      document.getElementById('btn-go-schedule').textContent =
-        `Continuar · ${selectedService.name} (${formatBRL(selectedService.price)})`;
-      updateSummary();
+    }
+
+    function clearServices() {
+      selectedServiceIds = [];
+      selectedTime = '';
+      renderServices();
     }
 
     function renderSlots() {
       const grid = document.getElementById('slots-grid');
+      const { list, totalDuration } = getTotals();
+      const dur = list.length ? totalDuration : 30;
       const slots = [];
-      const dur = selectedService ? selectedService.duration : 30;
+
       WORK_WINDOWS.forEach(w => {
-        for (let t = w.start; t + dur <= w.end; t += 30) slots.push(minutesToTime(t));
+        for (let t = w.start; t + dur <= w.end; t += 30) {
+          slots.push({ min: t, label: minutesToTime(t), occupied: isSlotOccupied(t, dur) });
+        }
       });
-      grid.innerHTML = slots.map(t => `
-        <button type="button" class="slot-btn ${selectedTime === t ? 'selected' : ''}" onclick="pickTime('${t}')">${t}</button>
-      `).join('');
+
+      if (selectedTime) {
+        const current = slots.find(s => s.label === selectedTime);
+        if (current && current.occupied) selectedTime = '';
+      }
+
+      grid.innerHTML = slots.length
+        ? slots.map(s => {
+            if (s.occupied) {
+              return `<button type="button" class="slot-btn occupied" disabled>${s.label}<span class="slot-sub">Ocupado</span></button>`;
+            }
+            return `<button type="button" class="slot-btn ${selectedTime === s.label ? 'selected' : ''}" onclick="pickTime('${s.label}')">${s.label}</button>`;
+          }).join('')
+        : '<div style="grid-column:1/-1; font-size:0.86rem; color:var(--text-muted);">Sem horários livres com essa duração total neste dia.</div>';
     }
 
     function pickTime(t) {
@@ -770,14 +851,22 @@
     }
 
     function updateSummary() {
-      if (!selectedService) return;
+      const { list, totalPrice, totalDuration, names } = getTotals();
+      const pillsEl = document.getElementById('selected-pills');
+      if (!list.length) {
+        document.getElementById('summary-service').textContent = 'Nenhum serviço selecionado';
+        document.getElementById('summary-details').textContent = 'Selecione um ou mais serviços na aba Serviços para começar.';
+        pillsEl.innerHTML = '';
+        return;
+      }
+
       const dateVal = document.getElementById('booking-date').value;
       const dateText = dateVal ? dateVal.split('-').reverse().join('/') : 'Data a escolher';
       const timeText = selectedTime || 'Horário a escolher';
-      document.getElementById('summary-service').textContent =
-        `${selectedService.name} · ${formatBRL(selectedService.price)}`;
-      document.getElementById('summary-details').textContent =
-        `${selectedService.durationLabel} · ${dateText} às ${timeText}`;
+
+      document.getElementById('summary-service').textContent = `${names} · ${formatBRL(totalPrice)}`;
+      document.getElementById('summary-details').textContent = `Tempo estimado: ~${totalDuration}min · ${dateText} às ${timeText}`;
+      pillsEl.innerHTML = list.map(s => `<span class="selected-pill">${s.name} (${formatBRL(s.price)})</span>`).join('');
     }
 
     function switchTab(tab) {
@@ -785,14 +874,13 @@
       document.getElementById(`view-${tab}`).classList.add('active');
       document.querySelectorAll('button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'agendar') {
-        if (!document.getElementById('booking-date').value) {
-          document.getElementById('booking-date').value = getTodayISO();
-        }
-        renderSlots();
+        const dateInput = document.getElementById('booking-date');
+        if (!dateInput.value) dateInput.value = getTodayISO();
         updateSummary();
+        fetchBookedForDate(dateInput.value);
       }
       if (tab !== 'servicos') document.getElementById('sticky-cta').classList.remove('show');
-      else if (selectedService) document.getElementById('sticky-cta').classList.add('show');
+      else if (selectedServiceIds.length > 0) document.getElementById('sticky-cta').classList.add('show');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -800,54 +888,85 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById('booking-date').addEventListener('change', updateSummary);
+    document.getElementById('booking-date').addEventListener('change', (e) => {
+      selectedTime = '';
+      updateSummary();
+      if (e.target.value) fetchBookedForDate(e.target.value);
+    });
 
     document.getElementById('btn-go-schedule').addEventListener('click', () => {
-      if (!selectedService) return;
+      if (!selectedServiceIds.length) return;
       selectedTime = '';
       switchTab('agendar');
     });
 
-    document.getElementById('booking-form').addEventListener('submit', e => {
+    document.getElementById('booking-form').addEventListener('submit', async e => {
       e.preventDefault();
-      if (!selectedService) { showToast('Escolha um serviço primeiro.'); return; }
-      if (!selectedTime) { showToast('Escolha um horário.'); return; }
+      const { list, totalPrice, totalDuration, names } = getTotals();
+      if (!list.length) { showToast('Escolha pelo menos um serviço.'); switchTab('servicos'); return; }
+      if (!selectedTime) { showToast('Escolha um horário disponível.'); return; }
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Confirmando horário...';
 
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const date = document.getElementById('booking-date').value;
       const [hh, mm] = selectedTime.split(':').map(Number);
-      const endMin = hh * 60 + mm + selectedService.duration;
-
-      const appt = {
-        id: 'a_' + Date.now(),
-        clientName: name,
-        phone,
-        serviceId: selectedService.id,
-        serviceName: selectedService.name,
-        duration: selectedService.duration,
-        price: selectedService.price,
-        date,
-        start: selectedTime,
-        end: minutesToTime(endMin),
-        status: 'confirmado',
-        notes: 'Agendado pelo site'
-      };
+      const startMin = hh * 60 + mm;
+      const endMin = startMin + totalDuration;
 
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        raw.appointments = Array.isArray(raw.appointments) ? raw.appointments : [];
-        raw.appointments.push(appt);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
-      } catch (err) {}
+        await fetchBookedForDate(date);
+        if (isSlotOccupied(startMin, totalDuration)) {
+          showToast('Esse intervalo acabou de ser ocupado. Escolha outro horário.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirmar agendamento';
+          return;
+        }
 
-      const msg = `Olá, Kemuel! Acabei de agendar no site:\n*Serviço:* ${appt.serviceName} (${formatBRL(appt.price)})\n*Data:* ${date.split('-').reverse().join('/')}\n*Horário:* ${selectedTime}\n*Nome:* ${name}\nFavor confirmar!`;
-      window.open(`https://wa.me/5565999928008?text=${encodeURIComponent(msg)}`, '_blank');
-      showToast('Pedido enviado no WhatsApp!');
-      e.target.reset();
-      selectedTime = '';
-      renderSlots();
-      updateSummary();
+        const payload = {
+          data: date,
+          inicio: selectedTime,
+          fim: minutesToTime(endMin),
+          inicio_min: startMin,
+          fim_min: endMin,
+          servico_id: list.map(s => s.id).join(','),
+          servicos_ids: list.map(s => ({ id: s.id, name: s.name, price: s.price, duration: s.duration })),
+          servico_nome: names,
+          duracao: totalDuration,
+          preco: totalPrice,
+          cliente_nome: name,
+          cliente_telefone: phone,
+          status: 'confirmado',
+          notas: 'Agendado pelo site',
+          lembrete_enviado: false
+        };
+
+        const res = await fetch(`${SUPABASE_REST}/agendamentos`, {
+          method: 'POST',
+          headers: { ...SUPABASE_HEADERS, 'Prefer': 'return=representation' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('Erro ao salvar no banco de dados');
+
+        const msg = `Olá, Kemuel! Novo agendamento confirmado no site:\n*Serviços:* ${names}\n*Total:* ${formatBRL(totalPrice)} (~${totalDuration}min)\n*Data:* ${date.split('-').reverse().join('/')}\n*Horário:* ${selectedTime} às ${minutesToTime(endMin)}\n*Cliente:* ${name} (${phone})`;
+        window.open(`https://wa.me/5565999928008?text=${encodeURIComponent(msg)}`, '_blank');
+        showToast('Agendamento salvo e horário bloqueado!');
+
+        e.target.reset();
+        document.getElementById('booking-date').value = date;
+        selectedTime = '';
+        await fetchBookedForDate(date);
+        updateSummary();
+      } catch (err) {
+        showToast('Erro ao registrar o agendamento. Tente novamente.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirmar agendamento';
+      }
     });
 
     renderServices();
