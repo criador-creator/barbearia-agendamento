@@ -672,9 +672,10 @@
 
   <script>
     const SUPABASE_REST = 'https://popitgwjugvrydsztpaw.supabase.co/rest/v1';
-    const SUPABASE_KEY = 'sb_publishable_MnDKJBDIjaJEXWlnCAPyug_NMmknHO9';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvcGl0Z3dqdWd2cnlkc3p0cGF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTcwMzAsImV4cCI6MjExNDEzMzAzMH0.qzsOrQriVfHPrBUc_fJlhxuQJHYdzpzqyIUBQ7S1VW0';
     const SUPABASE_HEADERS = {
       'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
       'Content-Type': 'application/json'
     };
 
