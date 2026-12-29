@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Painel do Kemuel · Agenda</title>
 
-  <!-- Fontes elegantes (Fraunces para títulos serifados e Inter para textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -51,7 +50,6 @@
       justify-content: center;
     }
 
-    /* Container Mobile-First */
     .app-shell {
       width: 100%;
       max-width: 480px;
@@ -61,7 +59,6 @@
       padding-bottom: 92px;
     }
 
-    /* Logo DK e Imagens do Estúdio */
     .brand-logo {
       display: inline-flex;
       flex-direction: column;
@@ -163,7 +160,6 @@
       color: var(--text-muted);
     }
 
-    /* Tipografia */
     h1, h2, h3, .serif {
       font-family: var(--font-serif);
       font-weight: 600;
@@ -175,19 +171,12 @@
       font-weight: 400;
     }
 
-    /* Cards & Elementos */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
     }
-    .card-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .card-primary .muted { color: rgba(255, 255, 255, 0.78); }
 
     .btn {
       display: inline-flex;
@@ -235,7 +224,6 @@
     }
     .btn-block { width: 100%; }
 
-    /* Formulários */
     .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
@@ -257,7 +245,6 @@
     }
     .form-control:focus { border-color: var(--primary); }
 
-    /* Tela de Login */
     #login-screen {
       min-height: 100vh;
       width: 100%;
@@ -293,7 +280,6 @@
       margin: 12px 0 18px;
     }
 
-    /* Topo do App */
     .topbar {
       display: flex;
       align-items: center;
@@ -304,6 +290,11 @@
       background: rgba(244, 243, 239, 0.92);
       backdrop-filter: blur(8px);
       z-index: 20;
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     .icon-btn {
       width: 38px;
@@ -318,7 +309,6 @@
       cursor: pointer;
     }
 
-    /* Conteúdo das abas */
     .view {
       display: none;
       padding: 6px 16px 24px;
@@ -336,7 +326,6 @@
       margin-bottom: 14px;
     }
 
-    /* Seletor de Data / Mês */
     .date-picker-bar {
       display: flex;
       align-items: center;
@@ -362,7 +351,6 @@
       justify-content: center;
     }
 
-    /* Grid de Resumo (KPIs) */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -395,7 +383,6 @@
       line-height: 1.1;
     }
 
-    /* Destaque Próximo Atendimento */
     .next-card {
       background: var(--surface);
       border: 1px solid var(--primary);
@@ -434,7 +421,6 @@
       white-space: nowrap;
     }
 
-    /* Lista de Atendimentos */
     .section-heading {
       font-size: 0.78rem;
       font-weight: 600;
@@ -491,7 +477,6 @@
       border-top: 1px solid var(--surface-muted);
     }
 
-    /* Badges de Status */
     .badge {
       display: inline-block;
       font-size: 0.7rem;
@@ -505,7 +490,6 @@
     .badge-cancelado { background: var(--danger-soft); color: var(--danger); }
     .badge-nao-veio { background: var(--warning-soft); color: var(--warning); }
 
-    /* Lista Semana / Serviços / Por dia */
     .row-card {
       display: flex;
       justify-content: space-between;
@@ -529,7 +513,6 @@
     }
     .simple-row:last-child { border-bottom: none; }
 
-    /* Barra de navegação inferior */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -583,7 +566,6 @@
     }
     .nav-fab:active { transform: translateY(-8px) scale(0.96); }
 
-    /* Modais & Menu (...) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -618,7 +600,6 @@
     }
     .menu-list .btn { justify-content: flex-start; padding: 12px 14px; }
 
-    /* Alertas / Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -663,7 +644,6 @@
 </head>
 <body>
 
-  <!-- Toast de Feedback -->
   <div id="toast" class="toast"></div>
 
   <!-- TELA DE LOGIN -->
@@ -688,17 +668,16 @@
           <label class="form-label" for="login-pass">Senha</label>
           <input id="login-pass" class="form-control" type="password" value="demo123" required />
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Entrar na demonstração</button>
+        <button type="submit" class="btn btn-primary btn-block">Entrar no painel</button>
       </form>
 
-      <p class="login-note">Acesso de teste preenchido. Dados locais.</p>
-      <button type="button" id="btn-back-site" class="btn btn-block">Voltar ao site</button>
+      <p class="login-note">Conectado ao Supabase · Agenda em tempo real.</p>
+      <a href="./agendar.html" class="btn btn-block">Ir para o site de agendamento</a>
     </div>
   </div>
 
   <!-- APP PRINCIPAL -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="brand-logo sm">
         <img src="./logodostudio.png.png" alt="Logo do studio" class="brand-logo-img" />
@@ -707,13 +686,21 @@
           <span class="brand-tagline">...FOR MEN</span>
         </div>
       </div>
-      <button id="btn-menu" class="icon-btn" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="5" cy="12" r="2"></circle>
-          <circle cx="12" cy="12" r="2"></circle>
-          <circle cx="19" cy="12" r="2"></circle>
-        </svg>
-      </button>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="icon-btn" aria-label="Atualizar agenda" title="Atualizar agenda">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+        <button id="btn-menu" class="icon-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="19" cy="12" r="2"></circle>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- ABA: HOJE -->
@@ -727,7 +714,7 @@
       </div>
 
       <h1 id="today-title" class="page-title">Hoje</h1>
-      <p class="page-subtitle">Expediente: 09:00–12:00 e 14:00–20:00</p>
+      <p id="sync-status" class="page-subtitle">Sincronizando com o Supabase...</p>
 
       <div class="date-picker-bar">
         <button id="today-prev" class="date-nav-btn" aria-label="Dia anterior">&lt;</button>
@@ -771,7 +758,7 @@
         </div>
       </div>
 
-      <div class="app-footer">Demonstração local · Painel do Kemuel</div>
+      <div class="app-footer">Conectado ao Supabase · Painel do Kemuel</div>
     </main>
 
     <!-- ABA: SEMANA -->
@@ -903,7 +890,7 @@
           <textarea id="new-notes" class="form-control" rows="2" placeholder="Preferência de máquina, degradê, etc."></textarea>
         </div>
         <p id="new-conflict-msg" class="text-danger hidden" style="font-size:0.82rem; margin-bottom:10px;"></p>
-        <button type="submit" class="btn btn-primary btn-block">Salvar agendamento</button>
+        <button id="btn-save-new" type="submit" class="btn btn-primary btn-block">Salvar agendamento</button>
       </form>
     </div>
   </div>
@@ -918,10 +905,9 @@
       <div class="menu-list">
         <button class="btn" id="menu-blocks">Folgas e bloqueios</button>
         <button class="btn" id="menu-services">Editar serviços e preços</button>
-        <button class="btn" id="menu-site">Ver site</button>
+        <a class="btn" href="./agendar.html">Ver site de agendamento</a>
         <button class="btn" id="menu-install">Como instalar</button>
-        <button class="btn btn-soft-brown" id="menu-reset">Resetar dados de demonstração</button>
-        <button class="btn btn-soft-red" id="menu-logout">Sair da demonstração</button>
+        <button class="btn btn-soft-red" id="menu-logout">Sair</button>
         <button class="btn" data-close="modal-menu">Fechar</button>
       </div>
     </div>
@@ -1011,8 +997,16 @@
 
   <script>
     /* =====================================================================
-       1. CONFIGURAÇÃO E ESTADO LOCAL (localStorage)
+       1. CONFIGURAÇÃO SUPABASE & ESTADO
        ===================================================================== */
+    const SUPABASE_REST = 'https://popitgwjugvrydsztpaw.supabase.co/rest/v1';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvcGl0Z3dqdWd2cnlkc3p0cGF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTcwMzAsImV4cCI6MjExNDEzMzAzMH0.qzsOrQriVfHPrBUc_fJlhxuQJHYdzpzqyIUBQ7S1VW0';
+    const SUPABASE_HEADERS = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json'
+    };
+
     const STORAGE_KEY = 'dk_kemuel_barbearia_v1';
     const WORK_WINDOWS = [
       { start: 9 * 60, end: 12 * 60 },
@@ -1020,8 +1014,17 @@
     ];
     const DEFAULT_SERVICES = [
       { id: 'corte', name: 'Corte', duration: 40, price: 80 },
-      { id: 'corte-barba', name: 'Corte + Barba', duration: 80, price: 160 },
-      { id: 'corte-pezinho', name: 'Corte + Pezinho na navalha', duration: 50, price: 110 }
+      { id: 'barba', name: 'Barba', duration: 40, price: 80 },
+      { id: 'pezinho', name: 'Pezinho', duration: 10, price: 30 },
+      { id: 'sobrancelha', name: 'Sobrancelha', duration: 10, price: 40 },
+      { id: 'hidratacao', name: 'Hidratação capilar', duration: 40, price: 70 },
+      { id: 'desondulacao', name: 'Desondulação', duration: 60, price: 180 },
+      { id: 'selagem', name: 'Selagem', duration: 60, price: 200 },
+      { id: 'epilacao-nasal', name: 'Epilação nasal', duration: 15, price: 40 },
+      { id: 'epilacao-orelha', name: 'Epilação orelha', duration: 15, price: 40 },
+      { id: 'pigmentacao-barba', name: 'Pigmentação barba', duration: 30, price: 80 },
+      { id: 'pigmentacao-cabelo', name: 'Pigmentação cabelo', duration: 30, price: 80 },
+      { id: 'proced-lambena', name: 'Proced. Lambena', duration: 40, price: 80 }
     ];
 
     let state = {
@@ -1035,14 +1038,11 @@
     };
 
     /* =====================================================================
-       2. FUNÇÕES UTILITÁRIAS DE DATA, HORA E MOEDA
+       2. UTILITÁRIOS
        ===================================================================== */
     function getTodayISO() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function addDays(isoDate, delta) {
@@ -1108,60 +1108,88 @@
     }
 
     /* =====================================================================
-       3. PERSISTÊNCIA E DADOS DE DEMONSTRAÇÃO
+       3. SINCRONIZAÇÃO COM SUPABASE
        ===================================================================== */
-    function createSeedData() {
-      const today = getTodayISO();
-      const tomorrow = addDays(today, 1);
-      const yesterday = addDays(today, -1);
+    function mapSupabaseRow(row) {
       return {
-        loggedIn: false,
-        services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
-        blocks: [
-          { id: 'b1', date: tomorrow, allDay: false, start: '17:00', end: '18:00', reason: 'Compromisso pessoal' }
-        ],
-        appointments: [
-          { id: 'a1', clientName: 'Lucas Andrade', phone: '65999112233', serviceId: 'corte', serviceName: 'Corte', duration: 40, price: 80, date: today, start: '09:00', end: '09:40', status: 'concluido', notes: '' },
-          { id: 'a2', clientName: 'Thiago Rocha', phone: '65999223344', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: today, start: '10:00', end: '11:20', status: 'nao-veio', notes: 'Não avisou' },
-          { id: 'a3', clientName: 'Diego Prado', phone: '65999334455', serviceId: 'corte-pezinho', serviceName: 'Corte + Pezinho na navalha', duration: 50, price: 110, date: today, start: '14:00', end: '14:50', status: 'confirmado', notes: 'Degradê baixo' },
-          { id: 'a4', clientName: 'Rafael Lima', phone: '65999445566', serviceId: 'corte', serviceName: 'Corte', duration: 40, price: 80, date: today, start: '15:30', end: '16:10', status: 'confirmado', notes: '' },
-          { id: 'a5', clientName: 'Mateus Ferreira', phone: '65999556677', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: today, start: '17:00', end: '18:20', status: 'cancelado', notes: 'Remarcar na sexta' },
-          { id: 'a6', clientName: 'Lucas Andrade', phone: '65999112233', serviceId: 'corte-barba', serviceName: 'Corte + Barba', duration: 80, price: 160, date: yesterday, start: '14:00', end: '15:20', status: 'concluido', notes: '' },
-          { id: 'a7', clientName: 'Rafael Lima', phone: '65999445566', serviceId: 'corte-pezinho', serviceName: 'Corte + Pezinho na navalha', duration: 50, price: 110, date: tomorrow, start: '09:30', end: '10:20', status: 'confirmado', notes: '' }
-        ]
+        id: row.id,
+        clientName: row.cliente_nome || 'Cliente',
+        phone: String(row.cliente_telefone || ''),
+        serviceId: row.servico_id || '',
+        serviceName: row.servico_nome || 'Serviço',
+        duration: Number(row.duracao || 30),
+        price: Number(row.preco || 0),
+        date: row.data,
+        start: row.inicio,
+        end: row.fim,
+        status: row.status || 'confirmado',
+        notes: row.notas || ''
       };
     }
 
-    function loadState() {
+    async function fetchAppointmentsFromSupabase(showFeedback = false) {
+      const statusEl = document.getElementById('sync-status');
+      if (statusEl) statusEl.textContent = 'Sincronizando com o Supabase...';
+      try {
+        const res = await fetch(`${SUPABASE_REST}/agendamentos?select=*&order=data.asc,inicio.asc`, {
+          headers: SUPABASE_HEADERS
+        });
+        if (!res.ok) throw new Error('Falha ao ler agendamentos');
+        const rows = await res.json();
+        state.appointments = rows.map(mapSupabaseRow);
+        if (statusEl) statusEl.textContent = `Expediente: 09:00–12:00 e 14:00–20:00 · ${state.appointments.length} reserva(s) na nuvem`;
+        if (showFeedback) showToast('Agenda atualizada!');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Não foi possível carregar os agendamentos online.';
+        if (showFeedback) showToast('Erro ao sincronizar com o Supabase.');
+      }
+      renderAll();
+    }
+
+    async function updateAppointmentStatus(id, newStatus) {
+      try {
+        const res = await fetch(`${SUPABASE_REST}/agendamentos?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: SUPABASE_HEADERS,
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (!res.ok) throw new Error('Erro ao atualizar status');
+
+        const appt = state.appointments.find(a => a.id === id);
+        if (appt) appt.status = newStatus;
+        renderAll();
+        const labels = { concluido: 'Baixa registrada!', 'nao-veio': 'Marcado como falta.', cancelado: 'Atendimento cancelado.', confirmado: 'Atendimento reativado.' };
+        showToast(labels[newStatus] || 'Atualizado.');
+      } catch (err) {
+        showToast('Erro ao atualizar status no Supabase (verifique a policy de UPDATE).');
+      }
+    }
+
+    function loadLocalPrefs() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
           state.loggedIn = !!parsed.loggedIn;
           state.services = parsed.services?.length ? parsed.services : JSON.parse(JSON.stringify(DEFAULT_SERVICES));
-          state.appointments = Array.isArray(parsed.appointments) ? parsed.appointments : [];
           state.blocks = Array.isArray(parsed.blocks) ? parsed.blocks : [];
           return;
         } catch (e) {}
       }
-      const seed = createSeedData();
-      state.services = seed.services;
-      state.appointments = seed.appointments;
-      state.blocks = seed.blocks;
-      saveState();
+      state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+      state.blocks = [];
     }
 
-    function saveState() {
+    function saveLocalPrefs() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         loggedIn: state.loggedIn,
         services: state.services,
-        appointments: state.appointments,
         blocks: state.blocks
       }));
     }
 
     /* =====================================================================
-       4. REGRAS DE NEGÓCIO (DISPONIBILIDADE, STATUS E CÁLCULOS)
+       4. REGRAS DE DISPONIBILIDADE
        ===================================================================== */
     function hasOverlap(startA, endA, startB, endB) {
       return startA < endB && startB < endA;
@@ -1193,16 +1221,6 @@
         }
       });
       return slots;
-    }
-
-    function updateAppointmentStatus(id, newStatus) {
-      const appt = state.appointments.find(a => a.id === id);
-      if (!appt) return;
-      appt.status = newStatus;
-      saveState();
-      renderAll();
-      const labels = { concluido: 'Baixa registrada!', 'nao-veio': 'Marcado como falta.', cancelado: 'Atendimento cancelado.', confirmado: 'Atendimento reativado.' };
-      showToast(labels[newStatus] || 'Atualizado.');
     }
 
     function getStatusBadge(status) {
@@ -1246,7 +1264,6 @@
       document.getElementById('kpi-concluidos').textContent = concluidos.length;
       document.getElementById('kpi-recebido').textContent = formatCurrency(recebidoSum);
 
-      // Próximo atendimento
       const next = list.find(a => a.status === 'confirmado');
       const nextBox = document.getElementById('next-appt-container');
       if (next) {
@@ -1269,7 +1286,6 @@
         nextBox.innerHTML = '';
       }
 
-      // Lista do dia
       const listEl = document.getElementById('today-list');
       if (!list.length) {
         listEl.innerHTML = `<div class="empty-state">Nenhum atendimento para esta data.</div>`;
@@ -1357,7 +1373,6 @@
       const clients = getClientsSummary().filter(c => c.name.toLowerCase().includes(term));
       const container = document.getElementById('clients-list');
 
-      // Atualiza datalist do formulário de novo agendamento
       document.getElementById('clients-datalist').innerHTML = getClientsSummary()
         .map(c => `<option value="${c.name}"></option>`).join('');
 
@@ -1417,7 +1432,6 @@
       document.getElementById('m-kpi-concluidos').textContent = concluidos.length;
       document.getElementById('m-kpi-faltas').textContent = faltas;
 
-      // Serviços realizados
       const byService = {};
       concluidos.forEach(a => { byService[a.serviceName] = (byService[a.serviceName] || 0) + 1; });
       const sEntries = Object.entries(byService).sort((a, b) => b[1] - a[1]);
@@ -1425,7 +1439,6 @@
         ? sEntries.map(([name, qty]) => `<div class="simple-row"><span>${name}</span><strong>${qty}</strong></div>`).join('')
         : '<div class="row-sub">Nenhum serviço concluído neste mês.</div>';
 
-      // Por dia
       const byDay = {};
       concluidos.forEach(a => { byDay[a.date] = (byDay[a.date] || 0) + Number(a.price); });
       const dEntries = Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0]));
@@ -1435,7 +1448,7 @@
     }
 
     /* =====================================================================
-       6. MODAIS: NOVO AGENDAMENTO, BLOQUEIOS E SERVIÇOS
+       6. MODAIS
        ===================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1480,7 +1493,7 @@
 
     function removeBlock(id) {
       state.blocks = state.blocks.filter(b => b.id !== id);
-      saveState();
+      saveLocalPrefs();
       renderBlocksList();
       showToast('Bloqueio removido.');
     }
@@ -1520,25 +1533,23 @@
     }
 
     function bindEvents() {
-      // Login
       document.getElementById('login-form').addEventListener('submit', e => {
         e.preventDefault();
         const u = document.getElementById('login-user').value.trim();
         const p = document.getElementById('login-pass').value.trim();
         if (!u || !p) { showToast('Preencha usuário e senha.'); return; }
         state.loggedIn = true;
-        saveState();
+        saveLocalPrefs();
         syncAuthScreen();
-        renderAll();
+        fetchAppointmentsFromSupabase();
       });
-      document.getElementById('btn-back-site').addEventListener('click', () => showToast('Link do site público não configurado na demo.'));
 
-      // Abas inferiores
+      document.getElementById('btn-refresh').onclick = () => fetchAppointmentsFromSupabase(true);
+
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Datas e meses
       document.getElementById('today-prev').onclick = () => { state.selectedDate = addDays(state.selectedDate, -1); renderToday(); };
       document.getElementById('today-next').onclick = () => { state.selectedDate = addDays(state.selectedDate, 1); renderToday(); };
       document.getElementById('today-date-input').onchange = e => { if (e.target.value) { state.selectedDate = e.target.value; renderToday(); } };
@@ -1553,7 +1564,6 @@
 
       document.getElementById('client-search').addEventListener('input', renderClients);
 
-      // Fechar modais
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
@@ -1561,7 +1571,6 @@
         bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
       });
 
-      // Novo agendamento
       document.getElementById('btn-new-appt').addEventListener('click', () => {
         populateServiceSelect();
         document.getElementById('new-date').value = state.selectedDate;
@@ -1574,8 +1583,10 @@
         const match = getClientsSummary().find(c => c.name.toLowerCase() === e.target.value.trim().toLowerCase());
         if (match && match.phone) document.getElementById('new-phone').value = match.phone;
       });
-      document.getElementById('form-new-appt').addEventListener('submit', e => {
+
+      document.getElementById('form-new-appt').addEventListener('submit', async e => {
         e.preventDefault();
+        const saveBtn = document.getElementById('btn-save-new');
         const name = document.getElementById('new-name').value.trim();
         const phone = document.getElementById('new-phone').value.trim();
         const service = state.services.find(s => s.id === document.getElementById('new-service').value);
@@ -1592,30 +1603,49 @@
           return;
         }
 
-        state.appointments.push({
-          id: 'a_' + Date.now(),
-          clientName: name,
-          phone,
-          serviceId: service.id,
-          serviceName: service.name,
-          duration: service.duration,
-          price: service.price,
-          date,
-          start,
-          end: minutesToTime(endMin),
-          status: 'confirmado',
-          notes
-        });
-        saveState();
-        state.selectedDate = date;
-        closeModal('modal-new');
-        e.target.reset();
-        switchTab('hoje');
-        renderAll();
-        showToast('Agendamento confirmado!');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Salvando...';
+
+        try {
+          const payload = {
+            data: date,
+            inicio: start,
+            fim: minutesToTime(endMin),
+            inicio_min: startMin,
+            fim_min: endMin,
+            servico_id: service.id,
+            servicos_ids: [{ id: service.id, name: service.name, price: service.price, duration: service.duration }],
+            servico_nome: service.name,
+            duracao: service.duration,
+            preco: service.price,
+            cliente_nome: name,
+            cliente_telefone: phone,
+            status: 'confirmado',
+            notas: notes || 'Agendado pelo painel',
+            lembrete_enviado: false
+          };
+
+          const res = await fetch(`${SUPABASE_REST}/agendamentos`, {
+            method: 'POST',
+            headers: { ...SUPABASE_HEADERS, 'Prefer': 'return=representation' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Erro ao salvar');
+
+          state.selectedDate = date;
+          closeModal('modal-new');
+          e.target.reset();
+          switchTab('hoje');
+          await fetchAppointmentsFromSupabase();
+          showToast('Agendamento salvo no Supabase!');
+        } catch (err) {
+          showToast('Erro ao salvar agendamento.');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Salvar agendamento';
+        }
       });
 
-      // Menu (...)
       document.getElementById('btn-menu').onclick = () => openModal('modal-menu');
       document.getElementById('menu-blocks').onclick = () => {
         closeModal('modal-menu');
@@ -1628,26 +1658,14 @@
         renderServicesEditor();
         openModal('modal-services');
       };
-      document.getElementById('menu-site').onclick = () => { closeModal('modal-menu'); showToast('Link do site público não configurado na demo.'); };
       document.getElementById('menu-install').onclick = () => { closeModal('modal-menu'); openModal('modal-install'); };
-      document.getElementById('menu-reset').onclick = () => {
-        const seed = createSeedData();
-        state.services = seed.services;
-        state.appointments = seed.appointments;
-        state.blocks = seed.blocks;
-        saveState();
-        closeModal('modal-menu');
-        renderAll();
-        showToast('Dados de demonstração restaurados.');
-      };
       document.getElementById('menu-logout').onclick = () => {
         state.loggedIn = false;
-        saveState();
+        saveLocalPrefs();
         closeModal('modal-menu');
         syncAuthScreen();
       };
 
-      // Folgas e bloqueios
       document.getElementById('block-allday').addEventListener('change', e => {
         document.getElementById('block-time-range').classList.toggle('hidden', e.target.checked);
       });
@@ -1661,29 +1679,25 @@
           end: document.getElementById('block-end').value,
           reason: document.getElementById('block-reason').value.trim()
         });
-        saveState();
+        saveLocalPrefs();
         e.target.reset();
         document.getElementById('block-time-range').classList.remove('hidden');
         renderBlocksList();
         showToast('Bloqueio salvo!');
       });
 
-      // Salvar serviços
       document.getElementById('btn-save-services').addEventListener('click', () => {
         document.querySelectorAll('[data-s-idx]').forEach(input => {
           const idx = Number(input.dataset.sIdx);
           const field = input.dataset.sField;
           state.services[idx][field] = field === 'name' ? input.value.trim() : Number(input.value);
         });
-        saveState();
+        saveLocalPrefs();
         closeModal('modal-services');
         showToast('Serviços atualizados!');
       });
     }
 
-    /* =====================================================================
-       8. PWA INLINE (Manifest via Data URI + Service Worker via Blob)
-       ===================================================================== */
     function initPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#1f4d2b"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#f4f3ef" font-family="Georgia,serif" font-size="84" font-weight="bold">DK</text></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
@@ -1704,22 +1718,20 @@
 
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         const swCode = `
-          const CACHE = 'dk-agenda-v1';
+          const CACHE = 'dk-agenda-v2';
           self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
-          self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
         `;
         const blob = new Blob([swCode], { type: 'application/javascript' });
         navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
       }
     }
 
-    // Inicialização
-    loadState();
+    loadLocalPrefs();
     syncAuthScreen();
     bindEvents();
-    if (state.loggedIn) renderAll();
+    if (state.loggedIn) fetchAppointmentsFromSupabase();
     initPWA();
   </script>
 </body>
 </html>
-\\
